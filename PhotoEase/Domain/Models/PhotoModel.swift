@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct PhotoModel: Decodable {
+struct PhotoModel: Decodable, DataBaseConvertible {
     let albumId: Int64
     let id: Int64
     let title: String

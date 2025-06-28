@@ -8,6 +8,14 @@
 import Foundation
 @testable import PhotoEase
 
+enum MockedAPIError: Error, LocalizedError {
+    case fooError
+    
+    var errorDescription: String? {
+        return "Mocked fetch photos api failed"
+    }
+}
+
 class PhotoAPIServicesMocked: PhotoAPIServices {
     let isMockedSuccess: Bool
     
@@ -19,6 +27,6 @@ class PhotoAPIServicesMocked: PhotoAPIServices {
         if isMockedSuccess {
            return PhotoModel.mocked
         }
-        throw URLError(.badServerResponse)
+        throw MockedAPIError.fooError
     }
 }

@@ -6,15 +6,18 @@
 //
 
 import Foundation
+enum PhotoListViewError: Equatable {
+    case fetchPhotoFailed(message: String)
+}
 
 @Observable
 final class PhotoListViewModel {
     @ObservationIgnored
     private let photoUseCaseProvider: PhotoUseCaseProvider
     
-    var photos: [PhotoModel] = []
     var isLoading = false
     var isFavoriteOnly: Bool = false
+    var error: PhotoListViewError?
     
     init(photoUseCaseProvider: PhotoUseCaseProvider) {
         self.photoUseCaseProvider = photoUseCaseProvider
@@ -27,7 +30,7 @@ final class PhotoListViewModel {
             isLoading = false
         } catch {
             isLoading = false
-            print("Handle error: \(error)")
+            self.error = .fetchPhotoFailed(message: error.localizedDescription)
         }
     }
     

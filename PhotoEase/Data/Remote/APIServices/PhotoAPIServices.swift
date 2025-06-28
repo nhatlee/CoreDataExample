@@ -14,7 +14,6 @@ final class PhotoAPIServicesImplement: PhotoAPIServices {
     let networkManager = NetworkManager.shared
     
     func fetchPhotoList() async throws -> [PhotoModel] {
-        PhotoModel.mocked
-//        try await networkManager.fetch(PhotosRequest.fetchPhotoList)
+        try await networkManager.fetch(PhotosRequest.fetchPhotoList)
     }
 }

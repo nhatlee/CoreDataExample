@@ -72,5 +72,6 @@ struct PhotoListView: View {
 #Preview {
     NavigationStack {
         PhotoListView()
+//            .environment(\.managedObjectContext, DataBaseManager.preview.container.viewContext)
     }
 }
