@@ -24,6 +24,9 @@ struct PhotoListView: View {
             }
         }
         .listStyle(.plain)
+        .refreshable {
+            await viewModel.fetchPhotos()
+        }
     }
 }
 
