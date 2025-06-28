@@ -27,6 +27,10 @@
 		DC6EE0ED2E0FB99C0096CA43 /* DataLayerAssembly.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0EC2E0FB99C0096CA43 /* DataLayerAssembly.swift */; };
 		DC6EE0F02E0FBA300096CA43 /* DomainLayerAssembly.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0EF2E0FBA300096CA43 /* DomainLayerAssembly.swift */; };
 		DC6EE0F22E0FBA650096CA43 /* AppAssembly.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0F12E0FBA650096CA43 /* AppAssembly.swift */; };
+		DC6EE0F42E0FBE630096CA43 /* PhotoListViewModelTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0F32E0FBE630096CA43 /* PhotoListViewModelTest.swift */; };
+		DC6EE0F82E0FBEE40096CA43 /* PhotoUseCaseProvider+Mocked.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0F72E0FBEE40096CA43 /* PhotoUseCaseProvider+Mocked.swift */; };
+		DC6EE0FA2E0FBF250096CA43 /* PhotoRepository+Mocked.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0F92E0FBF250096CA43 /* PhotoRepository+Mocked.swift */; };
+		DC6EE0FC2E0FBF540096CA43 /* PhotoAPIServices+Mocked.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0FB2E0FBF540096CA43 /* PhotoAPIServices+Mocked.swift */; };
 		DC8AA54D2E0F6ED100D771B0 /* PhotoModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA54C2E0F6ED100D771B0 /* PhotoModel.swift */; };
 		DC8AA54F2E0F712700D771B0 /* PhotoUseCaseProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA54E2E0F712700D771B0 /* PhotoUseCaseProvider.swift */; };
 		DC8AA5532E0F729900D771B0 /* PhotoRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA5522E0F729900D771B0 /* PhotoRepository.swift */; };
@@ -73,6 +77,10 @@
 		DC6EE0EC2E0FB99C0096CA43 /* DataLayerAssembly.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataLayerAssembly.swift; sourceTree = "<group>"; };
 		DC6EE0EF2E0FBA300096CA43 /* DomainLayerAssembly.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainLayerAssembly.swift; sourceTree = "<group>"; };
 		DC6EE0F12E0FBA650096CA43 /* AppAssembly.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppAssembly.swift; sourceTree = "<group>"; };
+		DC6EE0F32E0FBE630096CA43 /* PhotoListViewModelTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoListViewModelTest.swift; sourceTree = "<group>"; };
+		DC6EE0F72E0FBEE40096CA43 /* PhotoUseCaseProvider+Mocked.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhotoUseCaseProvider+Mocked.swift"; sourceTree = "<group>"; };
+		DC6EE0F92E0FBF250096CA43 /* PhotoRepository+Mocked.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhotoRepository+Mocked.swift"; sourceTree = "<group>"; };
+		DC6EE0FB2E0FBF540096CA43 /* PhotoAPIServices+Mocked.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhotoAPIServices+Mocked.swift"; sourceTree = "<group>"; };
 		DC8AA54C2E0F6ED100D771B0 /* PhotoModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoModel.swift; sourceTree = "<group>"; };
 		DC8AA54E2E0F712700D771B0 /* PhotoUseCaseProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoUseCaseProvider.swift; sourceTree = "<group>"; };
 		DC8AA5522E0F729900D771B0 /* PhotoRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoRepository.swift; sourceTree = "<group>"; };
@@ -154,6 +162,8 @@
 		543EF8E72CF4662600069F25 /* PhotoEaseTests */ = {
 			isa = PBXGroup;
 			children = (
+				DC6EE0F62E0FBED50096CA43 /* PhotoList */,
+				DC6EE0F52E0FBEA20096CA43 /* Mocked */,
 				543EF8E82CF4662600069F25 /* PhotoEaseTests.swift */,
 			);
 			path = PhotoEaseTests;
@@ -243,6 +253,24 @@
 				DC6EE0EF2E0FBA300096CA43 /* DomainLayerAssembly.swift */,
 			);
 			path = Assembly;
+			sourceTree = "<group>";
+		};
+		DC6EE0F52E0FBEA20096CA43 /* Mocked */ = {
+			isa = PBXGroup;
+			children = (
+				DC6EE0F72E0FBEE40096CA43 /* PhotoUseCaseProvider+Mocked.swift */,
+				DC6EE0F92E0FBF250096CA43 /* PhotoRepository+Mocked.swift */,
+				DC6EE0FB2E0FBF540096CA43 /* PhotoAPIServices+Mocked.swift */,
+			);
+			path = Mocked;
+			sourceTree = "<group>";
+		};
+		DC6EE0F62E0FBED50096CA43 /* PhotoList */ = {
+			isa = PBXGroup;
+			children = (
+				DC6EE0F32E0FBE630096CA43 /* PhotoListViewModelTest.swift */,
+			);
+			path = PhotoList;
 			sourceTree = "<group>";
 		};
 		DC8AA5452E0F6D1300D771B0 /* App */ = {
@@ -502,6 +530,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				543EF8E92CF4662600069F25 /* PhotoEaseTests.swift in Sources */,
+				DC6EE0F42E0FBE630096CA43 /* PhotoListViewModelTest.swift in Sources */,
+				DC6EE0F82E0FBEE40096CA43 /* PhotoUseCaseProvider+Mocked.swift in Sources */,
+				DC6EE0FA2E0FBF250096CA43 /* PhotoRepository+Mocked.swift in Sources */,
+				DC6EE0FC2E0FBF540096CA43 /* PhotoAPIServices+Mocked.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
