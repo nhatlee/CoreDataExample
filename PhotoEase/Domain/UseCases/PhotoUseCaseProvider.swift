@@ -7,7 +7,7 @@
 
 import Foundation
 protocol PhotoUseCaseProvider {
-    func fetchPhotoList() async throws -> [PhotoModel]
+    func fetchPhotoList() async throws
 }
 
 final class PhotoUseCaseProviderImplement: PhotoUseCaseProvider {
@@ -17,7 +17,7 @@ final class PhotoUseCaseProviderImplement: PhotoUseCaseProvider {
         self.photoRepository = photoRepository
     }
     
-    func fetchPhotoList() async throws -> [PhotoModel] {
+    func fetchPhotoList() async throws {
         try await photoRepository.fetchPhotos()
     }
 }

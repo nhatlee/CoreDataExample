@@ -37,9 +37,7 @@ struct PhotoImageLoaderView: View {
     private func imageView(url: URL) -> some View {
         KFImage.url(url)
             .resizable()
-            .onSuccess { _ in
-                logger.debug("Load image successfully!")
-            }
+            .onSuccess { _ in }
             .onFailure { error in
                 logger.debug("Load image error : \(error.localizedDescription)")
             }

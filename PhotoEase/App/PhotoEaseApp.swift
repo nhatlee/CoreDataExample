@@ -6,6 +6,7 @@ struct PhotoEaseApp: App {
         WindowGroup {
             NavigationStack {
                 PhotoListView()
+                    .environment(\.managedObjectContext, DataBaseManager.shared.container.viewContext)
             }
         }
     }

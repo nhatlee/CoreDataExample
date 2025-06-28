@@ -32,6 +32,11 @@
 		DC6EE0FA2E0FBF250096CA43 /* PhotoRepository+Mocked.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0F92E0FBF250096CA43 /* PhotoRepository+Mocked.swift */; };
 		DC6EE0FC2E0FBF540096CA43 /* PhotoAPIServices+Mocked.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0FB2E0FBF540096CA43 /* PhotoAPIServices+Mocked.swift */; };
 		DC6EE0FF2E0FC66F0096CA43 /* FavoriteButtton.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0FE2E0FC66F0096CA43 /* FavoriteButtton.swift */; };
+		DC6EE11E2E0FCA830096CA43 /* DataBaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE11D2E0FCA830096CA43 /* DataBaseManager.swift */; };
+		DC6EE1202E0FCB1E0096CA43 /* DatabaseError.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE11F2E0FCB1E0096CA43 /* DatabaseError.swift */; };
+		DC6EE1242E0FCC620096CA43 /* PhotoDatabaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE1232E0FCC620096CA43 /* PhotoDatabaseService.swift */; };
+		DC6EE1272E0FCDEA0096CA43 /* PhotoEase.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE1252E0FCDEA0096CA43 /* PhotoEase.xcdatamodeld */; };
+		DC6EE12A2E0FD0680096CA43 /* PhotoEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE1292E0FD0680096CA43 /* PhotoEntity.swift */; };
 		DC8AA54D2E0F6ED100D771B0 /* PhotoModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA54C2E0F6ED100D771B0 /* PhotoModel.swift */; };
 		DC8AA54F2E0F712700D771B0 /* PhotoUseCaseProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA54E2E0F712700D771B0 /* PhotoUseCaseProvider.swift */; };
 		DC8AA5532E0F729900D771B0 /* PhotoRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA5522E0F729900D771B0 /* PhotoRepository.swift */; };
@@ -83,6 +88,11 @@
 		DC6EE0F92E0FBF250096CA43 /* PhotoRepository+Mocked.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhotoRepository+Mocked.swift"; sourceTree = "<group>"; };
 		DC6EE0FB2E0FBF540096CA43 /* PhotoAPIServices+Mocked.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhotoAPIServices+Mocked.swift"; sourceTree = "<group>"; };
 		DC6EE0FE2E0FC66F0096CA43 /* FavoriteButtton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteButtton.swift; sourceTree = "<group>"; };
+		DC6EE11D2E0FCA830096CA43 /* DataBaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataBaseManager.swift; sourceTree = "<group>"; };
+		DC6EE11F2E0FCB1E0096CA43 /* DatabaseError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseError.swift; sourceTree = "<group>"; };
+		DC6EE1232E0FCC620096CA43 /* PhotoDatabaseService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDatabaseService.swift; sourceTree = "<group>"; };
+		DC6EE1262E0FCDEA0096CA43 /* PhotoEase.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = PhotoEase.xcdatamodel; sourceTree = "<group>"; };
+		DC6EE1292E0FD0680096CA43 /* PhotoEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoEntity.swift; sourceTree = "<group>"; };
 		DC8AA54C2E0F6ED100D771B0 /* PhotoModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoModel.swift; sourceTree = "<group>"; };
 		DC8AA54E2E0F712700D771B0 /* PhotoUseCaseProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoUseCaseProvider.swift; sourceTree = "<group>"; };
 		DC8AA5522E0F729900D771B0 /* PhotoRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoRepository.swift; sourceTree = "<group>"; };
@@ -276,6 +286,50 @@
 			path = PhotoList;
 			sourceTree = "<group>";
 		};
+		DC6EE1002E0FC8F40096CA43 /* Local */ = {
+			isa = PBXGroup;
+			children = (
+				DC6EE11C2E0FCA6A0096CA43 /* Database */,
+			);
+			path = Local;
+			sourceTree = "<group>";
+		};
+		DC6EE11C2E0FCA6A0096CA43 /* Database */ = {
+			isa = PBXGroup;
+			children = (
+				DC6EE1282E0FCDF20096CA43 /* Entities */,
+				DC6EE1222E0FCC3F0096CA43 /* DatabaseServices */,
+				DC6EE1212E0FCC2E0096CA43 /* Core */,
+				DC6EE1252E0FCDEA0096CA43 /* PhotoEase.xcdatamodeld */,
+			);
+			path = Database;
+			sourceTree = "<group>";
+		};
+		DC6EE1212E0FCC2E0096CA43 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				DC6EE11F2E0FCB1E0096CA43 /* DatabaseError.swift */,
+				DC6EE11D2E0FCA830096CA43 /* DataBaseManager.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		DC6EE1222E0FCC3F0096CA43 /* DatabaseServices */ = {
+			isa = PBXGroup;
+			children = (
+				DC6EE1232E0FCC620096CA43 /* PhotoDatabaseService.swift */,
+			);
+			path = DatabaseServices;
+			sourceTree = "<group>";
+		};
+		DC6EE1282E0FCDF20096CA43 /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				DC6EE1292E0FD0680096CA43 /* PhotoEntity.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
 		DC8AA5452E0F6D1300D771B0 /* App */ = {
 			isa = PBXGroup;
 			children = (
@@ -357,6 +411,7 @@
 		DC8AA5582E0F767C00D771B0 /* Data */ = {
 			isa = PBXGroup;
 			children = (
+				DC6EE1002E0FC8F40096CA43 /* Local */,
 				DC6EE0EB2E0FB9850096CA43 /* Assembly */,
 				DC6EE0D62E0F938A0096CA43 /* Remote */,
 				DC8AA54A2E0F6E9E00D771B0 /* Repositories */,
@@ -511,21 +566,26 @@
 				DC6EE0EA2E0FB2AB0096CA43 /* DependencyContainer.swift in Sources */,
 				DC6EE0E02E0F9ABF0096CA43 /* PhotosRequest.swift in Sources */,
 				DC6EE0DE2E0F969A0096CA43 /* APIRouter.swift in Sources */,
+				DC6EE11E2E0FCA830096CA43 /* DataBaseManager.swift in Sources */,
 				DC8AA5572E0F73E000D771B0 /* PhotoListViewModel.swift in Sources */,
 				DC6EE0D82E0F93C00096CA43 /* NetworkManager.swift in Sources */,
 				DC8AA55D2E0F78CC00D771B0 /* PhotoRowView.swift in Sources */,
 				DC8AA55B2E0F775F00D771B0 /* PhotoModel+Mocked.swift in Sources */,
 				DC8AA5532E0F729900D771B0 /* PhotoRepository.swift in Sources */,
 				DC6EE0F22E0FBA650096CA43 /* AppAssembly.swift in Sources */,
+				DC6EE12A2E0FD0680096CA43 /* PhotoEntity.swift in Sources */,
 				DC6EE0FF2E0FC66F0096CA43 /* FavoriteButtton.swift in Sources */,
 				DC6EE0F02E0FBA300096CA43 /* DomainLayerAssembly.swift in Sources */,
 				DC6EE0ED2E0FB99C0096CA43 /* DataLayerAssembly.swift in Sources */,
+				DC6EE1272E0FCDEA0096CA43 /* PhotoEase.xcdatamodeld in Sources */,
+				DC6EE1202E0FCB1E0096CA43 /* DatabaseError.swift in Sources */,
 				DC6EE0D12E0F81DD0096CA43 /* ImageLoader.swift in Sources */,
 				543EF8DA2CF4662500069F25 /* PhotoListView.swift in Sources */,
 				543EF8D82CF4662500069F25 /* PhotoEaseApp.swift in Sources */,
 				DC6EE0E32E0F9C690096CA43 /* PhotoAPIServices.swift in Sources */,
 				DC6EE0DA2E0F961A0096CA43 /* NetworkError.swift in Sources */,
 				DC8AA54F2E0F712700D771B0 /* PhotoUseCaseProvider.swift in Sources */,
+				DC6EE1242E0FCC620096CA43 /* PhotoDatabaseService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -898,6 +958,19 @@
 			productName = Swinject;
 		};
 /* End XCSwiftPackageProductDependency section */
+
+/* Begin XCVersionGroup section */
+		DC6EE1252E0FCDEA0096CA43 /* PhotoEase.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				DC6EE1262E0FCDEA0096CA43 /* PhotoEase.xcdatamodel */,
+			);
+			currentVersion = DC6EE1262E0FCDEA0096CA43 /* PhotoEase.xcdatamodel */;
+			path = PhotoEase.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
 	};
 	rootObject = 543EF8CC2CF4662500069F25 /* Project object */;
 }

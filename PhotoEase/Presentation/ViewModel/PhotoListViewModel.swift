@@ -23,7 +23,7 @@ final class PhotoListViewModel {
     func fetchPhotos() async {
         do {
             isLoading = true
-            photos = try await photoUseCaseProvider.fetchPhotoList()
+            try await photoUseCaseProvider.fetchPhotoList()
             isLoading = false
         } catch {
             isLoading = false

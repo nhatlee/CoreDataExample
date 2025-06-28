@@ -1,7 +1,10 @@
 import SwiftUI
+import CoreData
 
 struct PhotoListView: View {
     @State var viewModel: PhotoListViewModel
+    @FetchRequest(sortDescriptors: [SortDescriptor(\.id, order: .forward)])
+    private var photos: FetchedResults<PhotoEntity>
     
     init() {
         let photoProvider = DependencyContainer.shared.container.resolve(PhotoUseCaseProvider.self)!
@@ -9,17 +12,17 @@ struct PhotoListView: View {
     }
     
     var body: some View {
-            ZStack {
-                photoListView
-                if viewModel.isLoading {
-                    ProgressView()
-                }
+        ZStack {
+            photoListView
+            if viewModel.isLoading {
+                ProgressView()
             }
-            .navigationTitle(Text("Photo List"))
-            .toolbar(content: toolbarContent)
-            .task {
-                await viewModel.fetchPhotos()
-            }
+        }
+        .navigationTitle(Text("Photo List"))
+        .toolbar(content: toolbarContent)
+        .task {
+            await viewModel.fetchPhotos()
+        }
     }
     
     private func toolbarContent() -> some ToolbarContent {
@@ -32,7 +35,7 @@ struct PhotoListView: View {
     
     private var photoListView: some View {
         List {
-            ForEach(viewModel.photos, id: \.id) { photo in
+            ForEach(photos, id: \.id) { photo in
                 PhotoRowView(photo: photo)
                     .listRowInsets(EdgeInsets())
             }

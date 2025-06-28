@@ -7,16 +7,20 @@
 
 import Foundation
 protocol PhotoRepository {
-    func fetchPhotos() async throws -> [PhotoModel]
+    func fetchPhotos() async throws
 }
 
 final class PhotoRepositoryImplement: PhotoRepository {
     let remote: PhotoAPIServices
-    init(remote: PhotoAPIServices) {
+    let database: PhotoDatabaseService
+    
+    init(remote: PhotoAPIServices, database: PhotoDatabaseService) {
         self.remote = remote
+        self.database = database
     }
     
-    func fetchPhotos() async throws -> [PhotoModel] {
-        try await remote.fetchPhotoList()
+    func fetchPhotos() async throws {
+        let photos = try await remote.fetchPhotoList()
+        try await database.importPhotos(from: photos)
     }
 }

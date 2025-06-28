@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct PhotoRowView: View {
-    let photo: PhotoModel
+    let photo: PhotoEntity
     @State private var isFavorite: Bool = false
     
     var body: some View {
@@ -31,5 +31,5 @@ struct PhotoRowView: View {
 }
 
 #Preview {
-    PhotoRowView(photo: PhotoModel.mocked.first!)
+    PhotoRowView(photo: PhotoModel.mocked.first!.asMockedPhotoEntity())
 }

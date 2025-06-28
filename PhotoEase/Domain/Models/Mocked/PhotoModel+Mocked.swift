@@ -24,3 +24,15 @@ extension PhotoModel {
         )
     ]
 }
+
+extension PhotoModel {
+    func asMockedPhotoEntity() -> PhotoEntity {
+        let entity = PhotoEntity()
+        entity.albumId = albumId
+        entity.id = id
+        entity.title = title
+        entity.url = url
+        entity.thumbnailUrl = thumbnailUrl
+        return entity
+    }
+}
