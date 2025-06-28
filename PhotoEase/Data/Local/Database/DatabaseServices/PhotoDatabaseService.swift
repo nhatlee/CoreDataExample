@@ -6,13 +6,34 @@
 //
 
 import CoreData
+import OSLog
 
 protocol PhotoDatabaseService {
     func importPhotos(from propertiesList: [PhotoModel]) async throws
+    func togglePhotoFavorite(_ photo: PhotoEntity)
 }
 
 final class PhotoDataBaseServiceImplement: PhotoDatabaseService {
     private let manager = DataBaseManager.shared
+    
+    func togglePhotoFavorite(_ photo: PhotoEntity) {
+        let viewContext = manager.container.viewContext
+        manager.logger.debug("Start updating favorite >>> \(photo.isFavorite) ...")
+
+        viewContext.perform { [weak self] in
+            photo.isFavorite.toggle()
+            self?.save(viewContext)
+        }
+        manager.logger.debug("Successfully update favorite data isFavorite >>> \(photo.isFavorite)")
+    }
+    
+    private func save(_ viewContext: NSManagedObjectContext) {
+        do {
+            try viewContext.save()
+        } catch {
+            manager.logger.debug("Save error: \(error)")
+        }
+    }
     
     /// Uses `NSBatchInsertRequest` to import a JSON dictionary into the Core Data store on a private queue.
     func importPhotos(from propertiesList: [PhotoModel]) async throws {

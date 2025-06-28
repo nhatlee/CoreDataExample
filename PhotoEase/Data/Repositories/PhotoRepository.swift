@@ -8,6 +8,7 @@
 import Foundation
 protocol PhotoRepository {
     func fetchPhotos() async throws
+    func togglePhotoFavorite(_ photo: PhotoEntity)
 }
 
 final class PhotoRepositoryImplement: PhotoRepository {
@@ -23,4 +24,9 @@ final class PhotoRepositoryImplement: PhotoRepository {
         let photos = try await remote.fetchPhotoList()
         try await database.importPhotos(from: photos)
     }
+    
+    func togglePhotoFavorite(_ photo: PhotoEntity) {
+        database.togglePhotoFavorite(photo)
+    }
+    
 }

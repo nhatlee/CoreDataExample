@@ -42,7 +42,6 @@
 		DC8AA5532E0F729900D771B0 /* PhotoRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA5522E0F729900D771B0 /* PhotoRepository.swift */; };
 		DC8AA5572E0F73E000D771B0 /* PhotoListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA5562E0F73E000D771B0 /* PhotoListViewModel.swift */; };
 		DC8AA55B2E0F775F00D771B0 /* PhotoModel+Mocked.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA55A2E0F775F00D771B0 /* PhotoModel+Mocked.swift */; };
-		DC8AA55D2E0F78CC00D771B0 /* PhotoRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA55C2E0F78CC00D771B0 /* PhotoRowView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -98,7 +97,6 @@
 		DC8AA5522E0F729900D771B0 /* PhotoRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoRepository.swift; sourceTree = "<group>"; };
 		DC8AA5562E0F73E000D771B0 /* PhotoListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoListViewModel.swift; sourceTree = "<group>"; };
 		DC8AA55A2E0F775F00D771B0 /* PhotoModel+Mocked.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhotoModel+Mocked.swift"; sourceTree = "<group>"; };
-		DC8AA55C2E0F78CC00D771B0 /* PhotoRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoRowView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -395,7 +393,6 @@
 			isa = PBXGroup;
 			children = (
 				543EF8D92CF4662500069F25 /* PhotoListView.swift */,
-				DC8AA55C2E0F78CC00D771B0 /* PhotoRowView.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -569,7 +566,6 @@
 				DC6EE11E2E0FCA830096CA43 /* DataBaseManager.swift in Sources */,
 				DC8AA5572E0F73E000D771B0 /* PhotoListViewModel.swift in Sources */,
 				DC6EE0D82E0F93C00096CA43 /* NetworkManager.swift in Sources */,
-				DC8AA55D2E0F78CC00D771B0 /* PhotoRowView.swift in Sources */,
 				DC8AA55B2E0F775F00D771B0 /* PhotoModel+Mocked.swift in Sources */,
 				DC8AA5532E0F729900D771B0 /* PhotoRepository.swift in Sources */,
 				DC6EE0F22E0FBA650096CA43 /* AppAssembly.swift in Sources */,

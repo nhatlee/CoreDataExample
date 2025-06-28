@@ -30,4 +30,8 @@ final class PhotoListViewModel {
             print("Handle error: \(error)")
         }
     }
+    
+    func toggleFavorite(_ photo: PhotoEntity) {
+        photoUseCaseProvider.togglePhotoFavorite(photo)
+    }
 }
