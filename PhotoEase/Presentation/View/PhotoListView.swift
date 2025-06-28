@@ -1,7 +1,12 @@
 import SwiftUI
 
 struct PhotoListView: View {
-    var viewModel = PhotoListViewModel(photoUseCaseProvider: PhotoUseCaseProviderImplement(photoRepository: PhotoRepositoryImplement(remote: PhotoAPIServicesImplement())))
+    var viewModel: PhotoListViewModel
+    
+    init() {
+        let photoProvider = DependencyContainer.shared.container.resolve(PhotoUseCaseProvider.self)!
+        self.viewModel = PhotoListViewModel(photoUseCaseProvider: photoProvider)
+    }
     
     var body: some View {
         ZStack {

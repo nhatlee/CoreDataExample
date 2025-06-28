@@ -22,6 +22,11 @@
 		DC6EE0DE2E0F969A0096CA43 /* APIRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0DD2E0F969A0096CA43 /* APIRouter.swift */; };
 		DC6EE0E02E0F9ABF0096CA43 /* PhotosRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0DF2E0F9ABF0096CA43 /* PhotosRequest.swift */; };
 		DC6EE0E32E0F9C690096CA43 /* PhotoAPIServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0E22E0F9C690096CA43 /* PhotoAPIServices.swift */; };
+		DC6EE0E72E0FB2850096CA43 /* Swinject in Frameworks */ = {isa = PBXBuildFile; productRef = DC6EE0E62E0FB2850096CA43 /* Swinject */; };
+		DC6EE0EA2E0FB2AB0096CA43 /* DependencyContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0E92E0FB2AB0096CA43 /* DependencyContainer.swift */; };
+		DC6EE0ED2E0FB99C0096CA43 /* DataLayerAssembly.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0EC2E0FB99C0096CA43 /* DataLayerAssembly.swift */; };
+		DC6EE0F02E0FBA300096CA43 /* DomainLayerAssembly.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0EF2E0FBA300096CA43 /* DomainLayerAssembly.swift */; };
+		DC6EE0F22E0FBA650096CA43 /* AppAssembly.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0F12E0FBA650096CA43 /* AppAssembly.swift */; };
 		DC8AA54D2E0F6ED100D771B0 /* PhotoModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA54C2E0F6ED100D771B0 /* PhotoModel.swift */; };
 		DC8AA54F2E0F712700D771B0 /* PhotoUseCaseProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA54E2E0F712700D771B0 /* PhotoUseCaseProvider.swift */; };
 		DC8AA5532E0F729900D771B0 /* PhotoRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA5522E0F729900D771B0 /* PhotoRepository.swift */; };
@@ -64,6 +69,10 @@
 		DC6EE0DD2E0F969A0096CA43 /* APIRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIRouter.swift; sourceTree = "<group>"; };
 		DC6EE0DF2E0F9ABF0096CA43 /* PhotosRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotosRequest.swift; sourceTree = "<group>"; };
 		DC6EE0E22E0F9C690096CA43 /* PhotoAPIServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoAPIServices.swift; sourceTree = "<group>"; };
+		DC6EE0E92E0FB2AB0096CA43 /* DependencyContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DependencyContainer.swift; sourceTree = "<group>"; };
+		DC6EE0EC2E0FB99C0096CA43 /* DataLayerAssembly.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataLayerAssembly.swift; sourceTree = "<group>"; };
+		DC6EE0EF2E0FBA300096CA43 /* DomainLayerAssembly.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainLayerAssembly.swift; sourceTree = "<group>"; };
+		DC6EE0F12E0FBA650096CA43 /* AppAssembly.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppAssembly.swift; sourceTree = "<group>"; };
 		DC8AA54C2E0F6ED100D771B0 /* PhotoModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoModel.swift; sourceTree = "<group>"; };
 		DC8AA54E2E0F712700D771B0 /* PhotoUseCaseProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoUseCaseProvider.swift; sourceTree = "<group>"; };
 		DC8AA5522E0F729900D771B0 /* PhotoRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoRepository.swift; sourceTree = "<group>"; };
@@ -79,6 +88,7 @@
 			files = (
 				DC6EE0CE2E0F817D0096CA43 /* Kingfisher in Frameworks */,
 				DC6EE0D52E0F92A50096CA43 /* Alamofire in Frameworks */,
+				DC6EE0E72E0FB2850096CA43 /* Swinject in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -122,11 +132,12 @@
 		543EF8D62CF4662500069F25 /* PhotoEase */ = {
 			isa = PBXGroup;
 			children = (
+				DC6EE0E82E0FB2970096CA43 /* Dependency */,
 				DC8AA5452E0F6D1300D771B0 /* App */,
 				DC8AA5472E0F6D3700D771B0 /* Presentation */,
 				DC6EE0CF2E0F81B10096CA43 /* Utilities */,
-				DC8AA5582E0F767C00D771B0 /* Data */,
 				DC8AA5482E0F6E7100D771B0 /* Domain */,
+				DC8AA5582E0F767C00D771B0 /* Data */,
 				DC8AA5462E0F6D2200D771B0 /* Resources */,
 			);
 			path = PhotoEase;
@@ -209,6 +220,31 @@
 			path = APIServices;
 			sourceTree = "<group>";
 		};
+		DC6EE0E82E0FB2970096CA43 /* Dependency */ = {
+			isa = PBXGroup;
+			children = (
+				DC6EE0E92E0FB2AB0096CA43 /* DependencyContainer.swift */,
+				DC6EE0F12E0FBA650096CA43 /* AppAssembly.swift */,
+			);
+			path = Dependency;
+			sourceTree = "<group>";
+		};
+		DC6EE0EB2E0FB9850096CA43 /* Assembly */ = {
+			isa = PBXGroup;
+			children = (
+				DC6EE0EC2E0FB99C0096CA43 /* DataLayerAssembly.swift */,
+			);
+			path = Assembly;
+			sourceTree = "<group>";
+		};
+		DC6EE0EE2E0FBA1B0096CA43 /* Assembly */ = {
+			isa = PBXGroup;
+			children = (
+				DC6EE0EF2E0FBA300096CA43 /* DomainLayerAssembly.swift */,
+			);
+			path = Assembly;
+			sourceTree = "<group>";
+		};
 		DC8AA5452E0F6D1300D771B0 /* App */ = {
 			isa = PBXGroup;
 			children = (
@@ -238,6 +274,7 @@
 		DC8AA5482E0F6E7100D771B0 /* Domain */ = {
 			isa = PBXGroup;
 			children = (
+				DC6EE0EE2E0FBA1B0096CA43 /* Assembly */,
 				DC8AA54B2E0F6EBA00D771B0 /* UseCases */,
 				DC8AA5492E0F6E8800D771B0 /* Models */,
 			);
@@ -289,6 +326,7 @@
 		DC8AA5582E0F767C00D771B0 /* Data */ = {
 			isa = PBXGroup;
 			children = (
+				DC6EE0EB2E0FB9850096CA43 /* Assembly */,
 				DC6EE0D62E0F938A0096CA43 /* Remote */,
 				DC8AA54A2E0F6E9E00D771B0 /* Repositories */,
 			);
@@ -394,6 +432,7 @@
 			packageReferences = (
 				DC6EE0CC2E0F817D0096CA43 /* XCRemoteSwiftPackageReference "Kingfisher" */,
 				DC6EE0D32E0F92A50096CA43 /* XCRemoteSwiftPackageReference "Alamofire" */,
+				DC6EE0E52E0FB2850096CA43 /* XCRemoteSwiftPackageReference "Swinject" */,
 			);
 			productRefGroup = 543EF8D52CF4662500069F25 /* Products */;
 			projectDirPath = "";
@@ -438,6 +477,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				DC8AA54D2E0F6ED100D771B0 /* PhotoModel.swift in Sources */,
+				DC6EE0EA2E0FB2AB0096CA43 /* DependencyContainer.swift in Sources */,
 				DC6EE0E02E0F9ABF0096CA43 /* PhotosRequest.swift in Sources */,
 				DC6EE0DE2E0F969A0096CA43 /* APIRouter.swift in Sources */,
 				DC8AA5572E0F73E000D771B0 /* PhotoListViewModel.swift in Sources */,
@@ -445,6 +485,9 @@
 				DC8AA55D2E0F78CC00D771B0 /* PhotoRowView.swift in Sources */,
 				DC8AA55B2E0F775F00D771B0 /* PhotoModel+Mocked.swift in Sources */,
 				DC8AA5532E0F729900D771B0 /* PhotoRepository.swift in Sources */,
+				DC6EE0F22E0FBA650096CA43 /* AppAssembly.swift in Sources */,
+				DC6EE0F02E0FBA300096CA43 /* DomainLayerAssembly.swift in Sources */,
+				DC6EE0ED2E0FB99C0096CA43 /* DataLayerAssembly.swift in Sources */,
 				DC6EE0D12E0F81DD0096CA43 /* ImageLoader.swift in Sources */,
 				543EF8DA2CF4662500069F25 /* PhotoListView.swift in Sources */,
 				543EF8D82CF4662500069F25 /* PhotoEaseApp.swift in Sources */,
@@ -792,6 +835,14 @@
 				minimumVersion = 5.10.2;
 			};
 		};
+		DC6EE0E52E0FB2850096CA43 /* XCRemoteSwiftPackageReference "Swinject" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "git@github.com:Swinject/Swinject.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.9.1;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -804,6 +855,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = DC6EE0D32E0F92A50096CA43 /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
+		};
+		DC6EE0E62E0FB2850096CA43 /* Swinject */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DC6EE0E52E0FB2850096CA43 /* XCRemoteSwiftPackageReference "Swinject" */;
+			productName = Swinject;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
