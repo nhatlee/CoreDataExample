@@ -1,0 +1,32 @@
+//
+//  PhotoListViewModel.swift
+//  PhotoEase
+//
+//  Created by Alex on 28/6/25.
+//
+
+import Foundation
+
+@Observable
+final class PhotoListViewModel {
+    @ObservationIgnored
+    private let photoUseCaseProvider: PhotoUseCaseProvider
+    
+    var photos: [PhotoModel] = []
+    var isLoading = false
+    
+    init(photoUseCaseProvider: PhotoUseCaseProvider) {
+        self.photoUseCaseProvider = photoUseCaseProvider
+    }
+    
+    func fetchPhotos() async {
+        do {
+            isLoading = true
+            photos = try await photoUseCaseProvider.fetchPhotoList()
+            isLoading = false
+        } catch {
+            isLoading = false
+            print("Handle error: \(error)")
+        }
+    }
+}

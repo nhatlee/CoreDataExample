@@ -14,6 +14,12 @@
 		543EF8E92CF4662600069F25 /* PhotoEaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 543EF8E82CF4662600069F25 /* PhotoEaseTests.swift */; };
 		543EF8F32CF4662600069F25 /* PhotoEaseUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 543EF8F22CF4662600069F25 /* PhotoEaseUITests.swift */; };
 		543EF8F52CF4662600069F25 /* PhotoEaseUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 543EF8F42CF4662600069F25 /* PhotoEaseUITestsLaunchTests.swift */; };
+		DC8AA54D2E0F6ED100D771B0 /* PhotoModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA54C2E0F6ED100D771B0 /* PhotoModel.swift */; };
+		DC8AA54F2E0F712700D771B0 /* PhotoUseCaseProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA54E2E0F712700D771B0 /* PhotoUseCaseProvider.swift */; };
+		DC8AA5532E0F729900D771B0 /* PhotoRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA5522E0F729900D771B0 /* PhotoRepository.swift */; };
+		DC8AA5572E0F73E000D771B0 /* PhotoListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA5562E0F73E000D771B0 /* PhotoListViewModel.swift */; };
+		DC8AA55B2E0F775F00D771B0 /* PhotoModel+Mocked.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA55A2E0F775F00D771B0 /* PhotoModel+Mocked.swift */; };
+		DC8AA55D2E0F78CC00D771B0 /* PhotoRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8AA55C2E0F78CC00D771B0 /* PhotoRowView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -44,6 +50,12 @@
 		543EF8EE2CF4662600069F25 /* PhotoEaseUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PhotoEaseUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		543EF8F22CF4662600069F25 /* PhotoEaseUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoEaseUITests.swift; sourceTree = "<group>"; };
 		543EF8F42CF4662600069F25 /* PhotoEaseUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoEaseUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		DC8AA54C2E0F6ED100D771B0 /* PhotoModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoModel.swift; sourceTree = "<group>"; };
+		DC8AA54E2E0F712700D771B0 /* PhotoUseCaseProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoUseCaseProvider.swift; sourceTree = "<group>"; };
+		DC8AA5522E0F729900D771B0 /* PhotoRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoRepository.swift; sourceTree = "<group>"; };
+		DC8AA5562E0F73E000D771B0 /* PhotoListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoListViewModel.swift; sourceTree = "<group>"; };
+		DC8AA55A2E0F775F00D771B0 /* PhotoModel+Mocked.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhotoModel+Mocked.swift"; sourceTree = "<group>"; };
+		DC8AA55C2E0F78CC00D771B0 /* PhotoRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoRowView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -94,6 +106,8 @@
 		543EF8D62CF4662500069F25 /* PhotoEase */ = {
 			isa = PBXGroup;
 			children = (
+				DC8AA5582E0F767C00D771B0 /* Data */,
+				DC8AA5482E0F6E7100D771B0 /* Domain */,
 				DC8AA5472E0F6D3700D771B0 /* Presentation */,
 				DC8AA5462E0F6D2200D771B0 /* Resources */,
 				DC8AA5452E0F6D1300D771B0 /* App */,
@@ -146,9 +160,77 @@
 		DC8AA5472E0F6D3700D771B0 /* Presentation */ = {
 			isa = PBXGroup;
 			children = (
-				543EF8D92CF4662500069F25 /* PhotoListView.swift */,
+				DC8AA5552E0F73B500D771B0 /* ViewModel */,
+				DC8AA5542E0F73B000D771B0 /* View */,
 			);
 			path = Presentation;
+			sourceTree = "<group>";
+		};
+		DC8AA5482E0F6E7100D771B0 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				DC8AA54B2E0F6EBA00D771B0 /* UseCases */,
+				DC8AA5492E0F6E8800D771B0 /* Models */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		DC8AA5492E0F6E8800D771B0 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				DC8AA5592E0F775300D771B0 /* Mocked */,
+				DC8AA54C2E0F6ED100D771B0 /* PhotoModel.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		DC8AA54A2E0F6E9E00D771B0 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				DC8AA5522E0F729900D771B0 /* PhotoRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		DC8AA54B2E0F6EBA00D771B0 /* UseCases */ = {
+			isa = PBXGroup;
+			children = (
+				DC8AA54E2E0F712700D771B0 /* PhotoUseCaseProvider.swift */,
+			);
+			path = UseCases;
+			sourceTree = "<group>";
+		};
+		DC8AA5542E0F73B000D771B0 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				543EF8D92CF4662500069F25 /* PhotoListView.swift */,
+				DC8AA55C2E0F78CC00D771B0 /* PhotoRowView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		DC8AA5552E0F73B500D771B0 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				DC8AA5562E0F73E000D771B0 /* PhotoListViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		DC8AA5582E0F767C00D771B0 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				DC8AA54A2E0F6E9E00D771B0 /* Repositories */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		DC8AA5592E0F775300D771B0 /* Mocked */ = {
+			isa = PBXGroup;
+			children = (
+				DC8AA55A2E0F775F00D771B0 /* PhotoModel+Mocked.swift */,
+			);
+			path = Mocked;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -281,8 +363,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DC8AA54D2E0F6ED100D771B0 /* PhotoModel.swift in Sources */,
+				DC8AA5572E0F73E000D771B0 /* PhotoListViewModel.swift in Sources */,
+				DC8AA55D2E0F78CC00D771B0 /* PhotoRowView.swift in Sources */,
+				DC8AA55B2E0F775F00D771B0 /* PhotoModel+Mocked.swift in Sources */,
+				DC8AA5532E0F729900D771B0 /* PhotoRepository.swift in Sources */,
 				543EF8DA2CF4662500069F25 /* PhotoListView.swift in Sources */,
 				543EF8D82CF4662500069F25 /* PhotoEaseApp.swift in Sources */,
+				DC8AA54F2E0F712700D771B0 /* PhotoUseCaseProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
