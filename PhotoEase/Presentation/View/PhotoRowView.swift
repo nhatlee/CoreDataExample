@@ -21,21 +21,12 @@ struct PhotoRowView: View {
                 .font(.title3)
                 .fontWeight(.regular)
             Spacer()
-            addFavoriteButton
+            FavoriteButtton(isFavorite: $isFavorite) {
+                
+            }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-    }
-    
-    private var addFavoriteButton: some View {
-        Image(systemName: isFavorite ? "star.fill" : "star")
-            .controlSize(.large)
-            .contentTransition(.symbolEffect(.replace))
-            .onTapGesture {
-                withAnimation {
-                    isFavorite.toggle()
-                }
-            }
     }
 }
 

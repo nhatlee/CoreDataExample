@@ -14,6 +14,7 @@ final class PhotoListViewModel {
     
     var photos: [PhotoModel] = []
     var isLoading = false
+    var isFavoriteOnly: Bool = false
     
     init(photoUseCaseProvider: PhotoUseCaseProvider) {
         self.photoUseCaseProvider = photoUseCaseProvider

@@ -1,23 +1,32 @@
 import SwiftUI
 
 struct PhotoListView: View {
-    var viewModel: PhotoListViewModel
+    @State var viewModel: PhotoListViewModel
     
     init() {
         let photoProvider = DependencyContainer.shared.container.resolve(PhotoUseCaseProvider.self)!
-        self.viewModel = PhotoListViewModel(photoUseCaseProvider: photoProvider)
+        _viewModel = State(wrappedValue: PhotoListViewModel(photoUseCaseProvider: photoProvider))
     }
     
     var body: some View {
-        ZStack {
-            photoListView
-            if viewModel.isLoading {
-                ProgressView()
+            ZStack {
+                photoListView
+                if viewModel.isLoading {
+                    ProgressView()
+                }
             }
-        }
-        .navigationTitle(Text("Photo List"))
-        .task {
-            await viewModel.fetchPhotos()
+            .navigationTitle(Text("Photo List"))
+            .toolbar(content: toolbarContent)
+            .task {
+                await viewModel.fetchPhotos()
+            }
+    }
+    
+    private func toolbarContent() -> some ToolbarContent {
+        ToolbarItem(placement: .navigationBarTrailing) {
+            FavoriteButtton(isFavorite: $viewModel.isFavoriteOnly) {
+                
+            }
         }
     }
     
