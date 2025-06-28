@@ -19,9 +19,11 @@ struct PhotoListViewModelTest {
         return PhotoListViewModel(photoUseCaseProvider: photoProviderMocked)
     }()
     
-    @Test("Test fetch photo list successfully")
+    @Test("Test fetch photo list and save to database successfully")
     func testFetchPhotoSuccess() async throws {
         await viewModel.fetchPhotos()
+        let photosEntities = try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest())
+        #expect(photosEntities.count == 5)
         #expect(viewModel.error == nil)
     }
     
@@ -32,16 +34,6 @@ struct PhotoListViewModelTest {
         let viewModel = PhotoListViewModel(photoUseCaseProvider: photoProviderMocked)
         await viewModel.fetchPhotos()
         #expect(viewModel.error == .fetchPhotoFailed(message: "Mocked fetch photos api failed"))
-    }
-    
-    @Test("Test fetch and save photos to database successfully")
-    func testUpdatePhotoFavorite() async throws {
-        let repositoryMocked = PhotoRepositoryMocked(remote: PhotoAPIServicesMocked(isMockedSuccess: true))
-        let photoProviderMocked = PhotoUseCaseProviderMocked(photoRepository: repositoryMocked)
-        let viewModel = PhotoListViewModel(photoUseCaseProvider: photoProviderMocked)
-        await viewModel.fetchPhotos()
-        let results = try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest())
-        #expect(results.count == 5)
     }
 
 }
