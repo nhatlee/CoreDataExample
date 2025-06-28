@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct ContentView: View {
+struct PhotoListView: View {
     var body: some View {
         VStack {
             Button {
@@ -13,5 +13,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    PhotoListView()
 }

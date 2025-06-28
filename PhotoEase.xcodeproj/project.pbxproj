@@ -8,7 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		543EF8D82CF4662500069F25 /* PhotoEaseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 543EF8D72CF4662500069F25 /* PhotoEaseApp.swift */; };
-		543EF8DA2CF4662500069F25 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 543EF8D92CF4662500069F25 /* ContentView.swift */; };
+		543EF8DA2CF4662500069F25 /* PhotoListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 543EF8D92CF4662500069F25 /* PhotoListView.swift */; };
 		543EF8DC2CF4662600069F25 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 543EF8DB2CF4662600069F25 /* Assets.xcassets */; };
 		543EF8DF2CF4662600069F25 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 543EF8DE2CF4662600069F25 /* Preview Assets.xcassets */; };
 		543EF8E92CF4662600069F25 /* PhotoEaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 543EF8E82CF4662600069F25 /* PhotoEaseTests.swift */; };
@@ -36,7 +36,7 @@
 /* Begin PBXFileReference section */
 		543EF8D42CF4662500069F25 /* PhotoEase.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhotoEase.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		543EF8D72CF4662500069F25 /* PhotoEaseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoEaseApp.swift; sourceTree = "<group>"; };
-		543EF8D92CF4662500069F25 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		543EF8D92CF4662500069F25 /* PhotoListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoListView.swift; sourceTree = "<group>"; };
 		543EF8DB2CF4662600069F25 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		543EF8DE2CF4662600069F25 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		543EF8E42CF4662600069F25 /* PhotoEaseTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PhotoEaseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -94,10 +94,9 @@
 		543EF8D62CF4662500069F25 /* PhotoEase */ = {
 			isa = PBXGroup;
 			children = (
-				543EF8D72CF4662500069F25 /* PhotoEaseApp.swift */,
-				543EF8D92CF4662500069F25 /* ContentView.swift */,
-				543EF8DB2CF4662600069F25 /* Assets.xcassets */,
-				543EF8DD2CF4662600069F25 /* Preview Content */,
+				DC8AA5472E0F6D3700D771B0 /* Presentation */,
+				DC8AA5462E0F6D2200D771B0 /* Resources */,
+				DC8AA5452E0F6D1300D771B0 /* App */,
 			);
 			path = PhotoEase;
 			sourceTree = "<group>";
@@ -125,6 +124,31 @@
 				543EF8F42CF4662600069F25 /* PhotoEaseUITestsLaunchTests.swift */,
 			);
 			path = PhotoEaseUITests;
+			sourceTree = "<group>";
+		};
+		DC8AA5452E0F6D1300D771B0 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				543EF8D72CF4662500069F25 /* PhotoEaseApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		DC8AA5462E0F6D2200D771B0 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				543EF8DB2CF4662600069F25 /* Assets.xcassets */,
+				543EF8DD2CF4662600069F25 /* Preview Content */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		DC8AA5472E0F6D3700D771B0 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				543EF8D92CF4662500069F25 /* PhotoListView.swift */,
+			);
+			path = Presentation;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -257,7 +281,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				543EF8DA2CF4662500069F25 /* ContentView.swift in Sources */,
+				543EF8DA2CF4662500069F25 /* PhotoListView.swift in Sources */,
 				543EF8D82CF4662500069F25 /* PhotoEaseApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -421,7 +445,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"PhotoEase/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"PhotoEase/Resources/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -449,7 +473,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"PhotoEase/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"PhotoEase/Resources/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
