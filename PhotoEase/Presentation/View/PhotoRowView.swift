@@ -9,12 +9,33 @@ import SwiftUI
 
 struct PhotoRowView: View {
     let photo: PhotoModel
+    @State private var isFavorite: Bool = false
+    
     var body: some View {
-        HStack {
+        HStack(spacing: 8) {
+            PhotoImageLoaderView(photo.thumbnailUrl)
+                .frame(maxWidth: 60, maxHeight: 60)
+                .clipShape(Circle())
+            
             Text(photo.title)
+                .font(.title3)
+                .fontWeight(.regular)
             Spacer()
-            Image(systemName: "star")
+            addFavoriteButton
         }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+    }
+    
+    private var addFavoriteButton: some View {
+        Image(systemName: isFavorite ? "star.fill" : "star")
+            .controlSize(.large)
+            .contentTransition(.symbolEffect(.replace))
+            .onTapGesture {
+                withAnimation {
+                    isFavorite.toggle()
+                }
+            }
     }
 }
 
