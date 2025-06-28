@@ -11,7 +11,12 @@ protocol PhotoRepository {
 }
 
 final class PhotoRepositoryImplement: PhotoRepository {
+    let remote: PhotoAPIServices
+    init(remote: PhotoAPIServices) {
+        self.remote = remote
+    }
+    
     func fetchPhotos() async throws -> [PhotoModel] {
-        PhotoModel.mocked
+        try await remote.fetchPhotoList()
     }
 }
