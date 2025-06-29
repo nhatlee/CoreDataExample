@@ -93,7 +93,6 @@ final class DataBaseManager {
         try await taskContext.perform { [weak self] in
             guard let self else { return }
             // Execute the batch insert.
-            /// - Tag: batchInsertRequest
             let batchInsertRequest = newBatchInsertRequest(with: propertiesList)
             if let fetchResult = try? taskContext.execute(batchInsertRequest),
                let batchInsertResult = fetchResult as? NSBatchInsertResult,

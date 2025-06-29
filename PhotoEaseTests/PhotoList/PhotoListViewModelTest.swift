@@ -10,17 +10,15 @@ import Testing
 
 struct PhotoListViewModelTest {
     var dataBaseManager: DataBaseManager = .preview
-    var viewModel: PhotoListViewModel = {
+    
+    @Test("Test fetch photo list and save to database successfully")
+    func testFetchPhotoSuccess() async throws {
         let repositoryMocked = PhotoRepositoryMocked(
             remote: PhotoAPIServicesMocked(isMockedSuccess: true),
             databaseService: PhotDatabaseServiceMocked()
         )
         let photoProviderMocked = PhotoUseCaseProviderMocked(photoRepository: repositoryMocked)
-        return PhotoListViewModel(photoUseCaseProvider: photoProviderMocked)
-    }()
-    
-    @Test("Test fetch photo list and save to database successfully")
-    func testFetchPhotoSuccess() async throws {
+        let viewModel = PhotoListViewModel(photoUseCaseProvider: photoProviderMocked)
         await viewModel.fetchPhotos()
         let photosEntities = try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest())
         #expect(photosEntities.count == 5)
@@ -34,6 +32,25 @@ struct PhotoListViewModelTest {
         let viewModel = PhotoListViewModel(photoUseCaseProvider: photoProviderMocked)
         await viewModel.fetchPhotos()
         #expect(viewModel.error == .fetchPhotoFailed(message: "Mocked fetch photos api failed"))
+    }
+    
+    @Test(
+        "Add and remote favorite",
+        .disabled("Will need find a correct way to mock favorite for database")
+    )
+    func testAddAndRemoteFavorite() async throws {
+        let apiMocked = PhotoAPIServicesMocked(isMockedSuccess: true)
+        let repositoryMocked = PhotoRepositoryMocked(
+            remote: apiMocked,
+            databaseService: PhotDatabaseServiceMocked()
+        )
+        let photoProviderMocked = PhotoUseCaseProviderMocked(photoRepository: repositoryMocked)
+        let viewModel = PhotoListViewModel(photoUseCaseProvider: photoProviderMocked)
+        await viewModel.fetchPhotos()
+        
+        let photosEntities = try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest())
+        let photo = photosEntities[0] as! PhotoEntity
+        viewModel.toggleFavorite(photo)
     }
 
 }

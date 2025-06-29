@@ -25,6 +25,6 @@ class PhotoRepositoryMocked: PhotoRepository {
     }
     
     func togglePhotoFavorite(_ photo: PhotoEntity) {
-        
+        databaseService.togglePhotoFavorite(photo)
     }
 }

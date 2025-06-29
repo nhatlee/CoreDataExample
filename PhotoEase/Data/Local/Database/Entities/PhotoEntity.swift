@@ -32,20 +32,4 @@ extension PhotoEntity {
         }
         return photosEntites
     }
-    
-    static func fetchRequest(for photoId: Int64) -> NSFetchRequest<PhotoEntity> {
-        let fetchRequest = NSFetchRequest<PhotoEntity>(entityName: "PhotoEntity")
-        fetchRequest.predicate = NSPredicate(format: "id == %d", photoId)
-        return fetchRequest
-    }
-}
-
-extension NSManagedObject {
-    // Override default init to ensure entities are inserted into the correct context:
-    // https://stackoverflow.com/questions/51851485/multiple-nsentitydescriptions-claim-nsmanagedobject-subclass/
-    convenience init(context: NSManagedObjectContext) {
-        let name = String(describing: type(of: self))
-        let entity = NSEntityDescription.entity(forEntityName: name, in: context)!
-        self.init(entity: entity, insertInto: context)
-    }
 }

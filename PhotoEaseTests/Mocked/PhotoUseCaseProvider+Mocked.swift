@@ -19,6 +19,6 @@ class PhotoUseCaseProviderMocked: PhotoUseCaseProvider {
     }
     
     func togglePhotoFavorite(_ photo: PhotoEntity) {
-        
+        photoRepository.togglePhotoFavorite(photo)
     }
 }

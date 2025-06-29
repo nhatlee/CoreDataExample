@@ -25,6 +25,11 @@ final class NetworkManager {
     }()
     
     func fetch<T: Decodable>(_ router: APIRouter) async throws(NetworkError) -> T {
+        #if DEBUG
+        logger.debug("Fetch mocked data.")
+        return parseMockedData()
+        #else
+        
         let response = await session.request(router)
             .validate()
             .serializingDecodable(T.self)
@@ -48,5 +53,16 @@ final class NetworkManager {
                 throw NetworkError.serverError
             }
         }
+        #endif
+    }
+    
+    /// When call real api many time we'll reach the rate limit
+    /// So we mocked data while testing
+    func parseMockedData<T: Decodable>() -> T {
+        let url = Bundle.main.url(forResource: "PhotosMocked", withExtension: "json")!
+        let data = try! Data(contentsOf: url)
+        let decoder = JSONDecoder()
+        let jsonData = try! decoder.decode(T.self, from: data)
+        return jsonData
     }
 }
