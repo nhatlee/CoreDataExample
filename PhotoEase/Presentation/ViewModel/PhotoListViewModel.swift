@@ -15,7 +15,7 @@ final class PhotoListViewModel {
     private let photoUseCaseProvider: PhotoUseCaseProvider
     
     var isLoading = false
-    var isFavoriteOnly: Bool = false
+
     var alert: PhotoListViewAlert?
     
     var isShowFavoriteList = false {
@@ -41,7 +41,7 @@ final class PhotoListViewModel {
     }
     
     private func fetchFovritePhotosFromDataBase() {
-        guard isFavoriteOnly else { return }
+        guard isShowFavoriteList else { return }
         
         favoriteTask = Task {
             guard !Task.isCancelled else { return }

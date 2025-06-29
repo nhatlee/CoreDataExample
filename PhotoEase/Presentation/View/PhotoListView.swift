@@ -15,6 +15,7 @@ struct PhotoListView: View {
     var body: some View {
         ZStack {
             photoListView
+                .transition(.opacity.animation(.easeInOut(duration: 0.5)))
             if viewModel.isLoading {
                 ProgressView()
             }
@@ -32,15 +33,13 @@ struct PhotoListView: View {
     
     private func toolbarContent() -> some ToolbarContent {
         ToolbarItem(placement: .navigationBarTrailing) {
-            FavoriteButtton(isFavorite: $viewModel.isFavoriteOnly) {
-                viewModel.isShowFavoriteList.toggle()
-            }
+            FavoriteButtton(isFavorite: $viewModel.isShowFavoriteList)
         }
     }
     
     @ViewBuilder
     private var photoListView: some View {
-        if viewModel.isFavoriteOnly {
+        if viewModel.isShowFavoriteList {
             myListView {
                 ForEach(viewModel.favoritePhotos, id: \.id) { photo in
                     photoRow(photo)
