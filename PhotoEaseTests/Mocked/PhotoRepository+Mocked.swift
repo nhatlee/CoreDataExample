@@ -27,4 +27,8 @@ class PhotoRepositoryMocked: PhotoRepository {
     func togglePhotoFavorite(_ photo: PhotoEntity) {
         databaseService.togglePhotoFavorite(photo)
     }
+    
+    func fetchFavoritePhotos() async throws -> [PhotoEntity] {
+        try await databaseService.fetchFavoritePhotos()
+    }
 }

@@ -33,4 +33,9 @@ class PhotDatabaseServiceMocked: PhotoDatabaseService {
             databaseManager.logger.debug("Save mocked error: \(error)")
         }
     }
+    
+    func fetchFavoritePhotos() async throws -> [PhotoEntity] {
+        let request = PhotoEntity.fetchFavoriteRequest()
+        return try await databaseManager.fetchList(request: request)
+    }
 }

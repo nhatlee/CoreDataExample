@@ -39,5 +39,11 @@ extension PhotoEntity {
         fetchRequest.sortDescriptors = [NSSortDescriptor(keyPath: \PhotoEntity.id, ascending: true)]
         return fetchRequest
     }
+    
+    static func fetchRequest(id: Int64) -> NSFetchRequest<PhotoEntity> {
+        let fetchRequest = NSFetchRequest<PhotoEntity>(entityName: "PhotoEntity")
+        fetchRequest.predicate = NSPredicate(format: "id == %lld", id)
+        return fetchRequest
+    }
 
 }

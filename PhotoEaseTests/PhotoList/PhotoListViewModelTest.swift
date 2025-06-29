@@ -8,6 +8,7 @@
 import Testing
 @testable import PhotoEase
 
+@MainActor
 struct PhotoListViewModelTest {
     var dataBaseManager: DataBaseManager = .preview
     
@@ -22,6 +23,7 @@ struct PhotoListViewModelTest {
         await viewModel.fetchPhotos()
         let photosEntities = try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest())
         #expect(photosEntities.count == 5)
+        #expect(viewModel.alert == nil)
     }
     
     @Test("Test fetch photo list failed")
@@ -32,12 +34,12 @@ struct PhotoListViewModelTest {
         await viewModel.fetchPhotos()
         let photosEntities = try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest())
         #expect(photosEntities.count == 0)
+        if case .fetchPhotoFailed = viewModel.alert {} else {
+            Issue.record("Unexpected result: \(String(describing: viewModel.alert))")
+        }
     }
     
-    @Test(
-        "Add and remote favorite",
-        .disabled("Will need find a correct way to mock favorite for database")
-    )
+    @Test("Test add and remote favorite")
     func testAddAndRemoteFavorite() async throws {
         let apiMocked = PhotoAPIServicesMocked(isMockedSuccess: true)
         let repositoryMocked = PhotoRepositoryMocked(
@@ -49,8 +51,23 @@ struct PhotoListViewModelTest {
         await viewModel.fetchPhotos()
         
         let photosEntities = try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest())
-        let photo = photosEntities[0] as! PhotoEntity
+        guard let photo = photosEntities.first as? PhotoEntity else {
+            Issue.record("List empty")
+            return
+        }
+        #expect(photo.isFavorite == false)
+        
+        /// Add photo to favorite
         viewModel.toggleFavorite(photo)
+        
+        let favoritePhoto =  try await dataBaseManager.fetchList(request: PhotoEntity.fetchRequest(id: photo.id)).first!
+        #expect(favoritePhoto.isFavorite == true)
+        
+        /// Remove photo from favorite
+        viewModel.toggleFavorite(favoritePhoto)
+        
+        let normalPhoto =  try await dataBaseManager.fetchList(request: PhotoEntity.fetchRequest(id: photo.id)).first!
+        #expect(normalPhoto.isFavorite == false)
     }
 
 }
