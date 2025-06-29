@@ -9,7 +9,7 @@ import Foundation
 import CoreData
 import Combine
 
-@Observable
+@MainActor @Observable
 final class PhotoListViewModel {
     @ObservationIgnored
     private let photoUseCaseProvider: PhotoUseCaseProvider
@@ -66,6 +66,13 @@ final class PhotoListViewModel {
     
     func toggleFavorite(_ photo: PhotoEntity) {
         photoUseCaseProvider.togglePhotoFavorite(photo)
+        /// We fetch favotire photos from database, each time user togle the start button on toolbar
+        /// So that: if the app displaying the favorite list and user remove the favorite of the specific item
+        /// Then we only need removed that item insted of fetch all from database(by call: fetchFovritePhotosFromDataBase())
+        if isShowFavoriteList,
+            let index = favoritePhotos.firstIndex(where: { $0.id == photo.id }) {
+            favoritePhotos.remove(at: index)
+        }
     }
     
     func onFavoriteButtonPressed(_ photo: PhotoEntity) {

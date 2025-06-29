@@ -19,12 +19,7 @@ final class PhotoDataBaseServiceImplement: PhotoDatabaseService {
     
     func fetchFavoritePhotos() async throws -> [PhotoEntity] {
         let request: NSFetchRequest<PhotoEntity> = PhotoEntity.fetchFavoriteRequest()
-        request.sortDescriptors = [NSSortDescriptor(keyPath: \PhotoEntity.id, ascending: true)]
-        request.predicate = NSPredicate(format: "isFavorite == true")
-        let viewContext = manager.container.viewContext
-        return try await viewContext.perform {
-            try viewContext.fetch(request)
-        }
+        return try await manager.fetchList(request: request)
     }
     
     func togglePhotoFavorite(_ photo: PhotoEntity) {

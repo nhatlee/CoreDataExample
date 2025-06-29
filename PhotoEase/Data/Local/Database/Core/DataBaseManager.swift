@@ -79,6 +79,13 @@ final class DataBaseManager {
         }
     }
     
+    func fetchList<T: NSManagedObject>(request: NSFetchRequest<T>) async throws -> [T] {
+        let viewContext = container.viewContext
+        return try await viewContext.perform {
+            try viewContext.fetch(request)
+        }
+    }
+    
     // MARK - Import data
     /// Uses `NSBatchInsertRequest` to import a JSON dictionary into the Core Data store on a private queue.
     func importData(from propertiesList: [DataBaseConvertible]) async throws {
