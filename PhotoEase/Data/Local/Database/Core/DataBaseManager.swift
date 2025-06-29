@@ -84,9 +84,10 @@ final class DataBaseManager {
         let viewContext = container.viewContext
         logger.debug("Start updating ...")
 
-        try await viewContext.perform {
+        try await viewContext.perform { [weak self] in
             perform()
             try viewContext.save()
+            self?.logger.debug("Saved successfully.")
         }
     }
     

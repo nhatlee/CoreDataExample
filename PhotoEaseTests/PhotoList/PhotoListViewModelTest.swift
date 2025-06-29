@@ -55,7 +55,10 @@ struct PhotoListViewModelTest {
         
         /// Add photo to favorite
         await viewModel.perforToggleFavorite(photo)
-        let favoritePhoto =  try await dataBaseManager.fetchList(request: PhotoEntity.fetchRequest(id: photo.id)).first!
+        guard let favoritePhoto =  try await dataBaseManager.fetchList(request: PhotoEntity.fetchRequest(id: photo.id)).first else {
+            Issue.record("List empty")
+            return
+        }
         #expect(favoritePhoto.isFavorite == true)
         
         /// Remove photo from favorite
@@ -65,7 +68,10 @@ struct PhotoListViewModelTest {
         #expect(normalPhoto.isFavorite == false)
     }
     
-    @Test("Test fetch favorite photos from database", .disabled())
+    @Test(
+        "Test fetch favorite photos from database",
+        .disabled("Will need check how to mock favorite photos")
+    )
     func testFetchFavoritePhotosFromDatabase() async throws {
         let viewModel = getViewModel()
         await viewModel.fetchPhotos()
@@ -76,9 +82,11 @@ struct PhotoListViewModelTest {
         }
         #expect(photo.isFavorite == false)
         /// Add photo to favorite
-//        viewModel.toggleFavorite(photo)
+        await viewModel.perforToggleFavorite(photo)
         /// Show list favorite photo
-//        viewModel.fetchFovritePhotosFromDataBase()
+        viewModel.fetchFavoritePhotosFromDataBase()
+        /// Add waiting time for the result
+        try await Task.sleep(for: .seconds(1))
         #expect(viewModel.favoritePhotos.count == 1)
     }
 
