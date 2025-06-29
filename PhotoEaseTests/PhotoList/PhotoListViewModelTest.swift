@@ -12,14 +12,18 @@ import Testing
 struct PhotoListViewModelTest {
     var dataBaseManager: DataBaseManager = .preview
     
-    @Test("Test fetch photo list and save to database successfully")
-    func testFetchPhotoSuccess() async throws {
+    private func getViewModel(_ isMockedAPISuccess: Bool = true) -> PhotoListViewModel {
         let repositoryMocked = PhotoRepositoryMocked(
-            remote: PhotoAPIServicesMocked(isMockedSuccess: true),
+            remote: PhotoAPIServicesMocked(isMockedSuccess: isMockedAPISuccess),
             databaseService: PhotDatabaseServiceMocked()
         )
         let photoProviderMocked = PhotoUseCaseProviderMocked(photoRepository: repositoryMocked)
-        let viewModel = PhotoListViewModel(photoUseCaseProvider: photoProviderMocked)
+        return PhotoListViewModel(photoUseCaseProvider: photoProviderMocked)
+    }
+    
+    @Test("Test fetch photo list and save to database successfully")
+    func testFetchPhotoSuccess() async throws {
+        let viewModel = getViewModel()
         await viewModel.fetchPhotos()
         let photosEntities = try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest())
         #expect(photosEntities.count == 5)
@@ -28,9 +32,7 @@ struct PhotoListViewModelTest {
     
     @Test("Test fetch photo list failed")
     func testFetchPhotoFailed() async throws {
-        let repositoryMocked = PhotoRepositoryMocked(remote: PhotoAPIServicesMocked(isMockedSuccess: false))
-        let photoProviderMocked = PhotoUseCaseProviderMocked(photoRepository: repositoryMocked)
-        let viewModel = PhotoListViewModel(photoUseCaseProvider: photoProviderMocked)
+        let viewModel = getViewModel(false)
         await viewModel.fetchPhotos()
         let photosEntities = try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest())
         #expect(photosEntities.count == 0)
@@ -41,33 +43,43 @@ struct PhotoListViewModelTest {
     
     @Test("Test add and remote favorite")
     func testAddAndRemoteFavorite() async throws {
-        let apiMocked = PhotoAPIServicesMocked(isMockedSuccess: true)
-        let repositoryMocked = PhotoRepositoryMocked(
-            remote: apiMocked,
-            databaseService: PhotDatabaseServiceMocked()
-        )
-        let photoProviderMocked = PhotoUseCaseProviderMocked(photoRepository: repositoryMocked)
-        let viewModel = PhotoListViewModel(photoUseCaseProvider: photoProviderMocked)
+        let viewModel = getViewModel()
         await viewModel.fetchPhotos()
         
-        let photosEntities = try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest())
-        guard let photo = photosEntities.first as? PhotoEntity else {
+        let photos = try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest())
+        guard let photo = photos.first as? PhotoEntity else {
             Issue.record("List empty")
             return
         }
         #expect(photo.isFavorite == false)
         
         /// Add photo to favorite
-        viewModel.toggleFavorite(photo)
-        
+        await viewModel.perforToggleFavorite(photo)
         let favoritePhoto =  try await dataBaseManager.fetchList(request: PhotoEntity.fetchRequest(id: photo.id)).first!
         #expect(favoritePhoto.isFavorite == true)
         
         /// Remove photo from favorite
-        viewModel.toggleFavorite(favoritePhoto)
+        await viewModel.perforToggleFavorite(photo)
         
         let normalPhoto =  try await dataBaseManager.fetchList(request: PhotoEntity.fetchRequest(id: photo.id)).first!
         #expect(normalPhoto.isFavorite == false)
+    }
+    
+    @Test("Test fetch favorite photos from database", .disabled())
+    func testFetchFavoritePhotosFromDatabase() async throws {
+        let viewModel = getViewModel()
+        await viewModel.fetchPhotos()
+        let photos = try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest())
+        guard let photo = photos.first as? PhotoEntity else {
+            Issue.record("List empty")
+            return
+        }
+        #expect(photo.isFavorite == false)
+        /// Add photo to favorite
+//        viewModel.toggleFavorite(photo)
+        /// Show list favorite photo
+//        viewModel.fetchFovritePhotosFromDataBase()
+        #expect(viewModel.favoritePhotos.count == 1)
     }
 
 }

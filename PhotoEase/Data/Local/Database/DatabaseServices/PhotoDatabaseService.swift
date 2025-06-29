@@ -10,7 +10,7 @@ import OSLog
 
 protocol PhotoDatabaseService {
     func importPhotos(from propertiesList: [PhotoModel]) async throws
-    func togglePhotoFavorite(_ photo: PhotoEntity)
+    func togglePhotoFavorite(_ photo: PhotoEntity) async throws
     func fetchFavoritePhotos() async throws -> [PhotoEntity]
 }
 
@@ -22,22 +22,9 @@ final class PhotoDataBaseServiceImplement: PhotoDatabaseService {
         return try await manager.fetchList(request: request)
     }
     
-    func togglePhotoFavorite(_ photo: PhotoEntity) {
-        let viewContext = manager.container.viewContext
-        manager.logger.debug("Start updating favorite >>> \(photo.isFavorite) ...")
-
-        viewContext.perform { [weak self] in
+    func togglePhotoFavorite(_ photo: PhotoEntity) async throws {
+        try await manager.update {
             photo.isFavorite.toggle()
-            self?.save(viewContext)
-        }
-        manager.logger.debug("Successfully update favorite data isFavorite >>> \(photo.isFavorite)")
-    }
-    
-    private func save(_ viewContext: NSManagedObjectContext) {
-        do {
-            try viewContext.save()
-        } catch {
-            manager.logger.debug("Save error: \(error)")
         }
     }
     

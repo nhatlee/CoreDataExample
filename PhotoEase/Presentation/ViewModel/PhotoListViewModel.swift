@@ -20,30 +20,27 @@ final class PhotoListViewModel {
     
     var isShowFavoriteList = false {
         didSet {
-            fetchFovritePhotosFromDataBase()
+            fetchFavoritePhotosFromDataBase()
         }
     }
     var favoritePhotos: [PhotoEntity] = []
     
     @ObservationIgnored
-    var favoriteTask: Task<Void, Never>? {
-        didSet {
-            oldValue?.cancel()
-        }
-    }
+    var tasks: [Task<Void, Never>] = []
     
     init(photoUseCaseProvider: PhotoUseCaseProvider) {
         self.photoUseCaseProvider = photoUseCaseProvider
     }
     
     func onViewDisappear() {
-        favoriteTask?.cancel()
+        tasks.forEach { $0.cancel() }
+        tasks.removeAll()
     }
     
-    private func fetchFovritePhotosFromDataBase() {
+    func fetchFavoritePhotosFromDataBase() {
         guard isShowFavoriteList else { return }
         
-        favoriteTask = Task {
+        let task = Task {
             guard !Task.isCancelled else { return }
             do {
                 favoritePhotos = try await photoUseCaseProvider.fetchFavoritePhotos()
@@ -51,6 +48,7 @@ final class PhotoListViewModel {
                 alert = .fetchFavoritePhotosFailed(message: error.localizedDescription)
             }
         }
+        tasks.append(task)
     }
     
     func fetchPhotos() async {
@@ -64,14 +62,18 @@ final class PhotoListViewModel {
         }
     }
     
-    func toggleFavorite(_ photo: PhotoEntity) {
-        photoUseCaseProvider.togglePhotoFavorite(photo)
-        /// We fetch favotire photos from database, each time user togle the start button on toolbar
-        /// So that: if the app displaying the favorite list and user remove the favorite of the specific item
-        /// Then we only need removed that item insted of fetch all from database(by call: fetchFovritePhotosFromDataBase())
-        if isShowFavoriteList,
-            let index = favoritePhotos.firstIndex(where: { $0.id == photo.id }) {
-            favoritePhotos.remove(at: index)
+    func perforToggleFavorite(_ photo: PhotoEntity) async {
+        do {
+            try await photoUseCaseProvider.togglePhotoFavorite(photo)
+            /// We fetch favotire photos from database, each time user togle the start button on toolbar
+            /// So that: if the app displaying the favorite list and user remove the favorite of the specific item
+            /// Then we only need removed that item insted of fetch all from database(by call: fetchFovritePhotosFromDataBase())
+            if isShowFavoriteList,
+               let index = favoritePhotos.firstIndex(where: { $0.id == photo.id }) {
+                favoritePhotos.remove(at: index)
+            }
+        } catch {
+            alert = .toggleFavoriteFailed(message: error.localizedDescription)
         }
     }
     
@@ -83,5 +85,13 @@ final class PhotoListViewModel {
         } else {
             toggleFavorite(photo)
         }
+    }
+    
+    private func toggleFavorite(_ photo: PhotoEntity) {
+        let task = Task {
+            guard !Task.isCancelled else { return }
+            await perforToggleFavorite(photo)
+        }
+        tasks.append(task)
     }
 }

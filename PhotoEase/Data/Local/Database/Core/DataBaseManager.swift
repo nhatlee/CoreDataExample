@@ -79,6 +79,18 @@ final class DataBaseManager {
         }
     }
     
+    // MARK: Update
+    func update(_ perform: @escaping () -> Void) async throws {
+        let viewContext = container.viewContext
+        logger.debug("Start updating ...")
+
+        try await viewContext.perform {
+            perform()
+            try viewContext.save()
+        }
+    }
+    
+    // MARK: Fetch
     func fetchList<T: NSManagedObject>(request: NSFetchRequest<T>) async throws -> [T] {
         let viewContext = container.viewContext
         return try await viewContext.perform {

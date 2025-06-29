@@ -10,13 +10,15 @@ enum PhotoListViewAlert {
     case fetchPhotoFailed(message: String)
     case confirmRemovedFavorite(confirmedAction: () -> Void)
     case fetchFavoritePhotosFailed(message: String)
+    case toggleFavoriteFailed(message: String)
 }
 
 extension PhotoListViewAlert: CustomAlertProtocol {
     var title: String {
         switch self {
         case .fetchPhotoFailed,
-                .fetchFavoritePhotosFailed:
+                .fetchFavoritePhotosFailed,
+                .toggleFavoriteFailed:
             return "Error"
         case .confirmRemovedFavorite:
             return ""
@@ -25,7 +27,8 @@ extension PhotoListViewAlert: CustomAlertProtocol {
     var subtitle: String? {
         switch self {
         case .fetchPhotoFailed(let message),
-                .fetchFavoritePhotosFailed(let message):
+                .fetchFavoritePhotosFailed(let message),
+                .toggleFavoriteFailed(let message):
             return message
         case .confirmRemovedFavorite:
             return "Are you sure to\ndislike this photo?"
@@ -38,7 +41,8 @@ extension PhotoListViewAlert: CustomAlertProtocol {
     @ViewBuilder private var getButtons: some View {
         switch self {
         case .fetchPhotoFailed,
-                .fetchFavoritePhotosFailed:
+                .fetchFavoritePhotosFailed,
+                .toggleFavoriteFailed:
             Button("Close") {}
         case .confirmRemovedFavorite(let onconfirmPressed):
             Button("Cancel", role: .cancel) {}

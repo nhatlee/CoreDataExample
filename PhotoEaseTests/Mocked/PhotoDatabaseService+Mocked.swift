@@ -11,26 +11,14 @@ import CoreData
 
 class PhotDatabaseServiceMocked: PhotoDatabaseService {
     let databaseManager = DataBaseManager.preview
+    
     func importPhotos(from propertiesList: [PhotoModel]) async throws {
         try await databaseManager.importData(from: propertiesList)
     }
     
-    func togglePhotoFavorite(_ photo: PhotoEntity) {
-        let viewContext = databaseManager.container.viewContext
-        databaseManager.logger.debug("Start updating mocked favorite >>> \(photo.isFavorite) ...")
-
-        viewContext.perform { [weak self] in
+    func togglePhotoFavorite(_ photo: PhotoEntity) async throws {
+       try await databaseManager.update {
             photo.isFavorite.toggle()
-            self?.save(viewContext)
-        }
-    }
-    
-    private func save(_ viewContext: NSManagedObjectContext) {
-        do {
-            try viewContext.save()
-            databaseManager.logger.debug("Save mocked Successfully")
-        } catch {
-            databaseManager.logger.debug("Save mocked error: \(error)")
         }
     }
     
