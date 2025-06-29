@@ -6,9 +6,6 @@
 //
 
 import Foundation
-enum PhotoListViewError: Equatable {
-    case fetchPhotoFailed(message: String)
-}
 
 @Observable
 final class PhotoListViewModel {
@@ -17,7 +14,7 @@ final class PhotoListViewModel {
     
     var isLoading = false
     var isFavoriteOnly: Bool = false
-    var error: PhotoListViewError?
+    var alert: PhotoListViewAlert?
     
     init(photoUseCaseProvider: PhotoUseCaseProvider) {
         self.photoUseCaseProvider = photoUseCaseProvider
@@ -30,11 +27,21 @@ final class PhotoListViewModel {
             isLoading = false
         } catch {
             isLoading = false
-            self.error = .fetchPhotoFailed(message: error.localizedDescription)
+            self.alert = .fetchPhotoFailed(message: error.localizedDescription)
         }
     }
     
     func toggleFavorite(_ photo: PhotoEntity) {
         photoUseCaseProvider.togglePhotoFavorite(photo)
+    }
+    
+    func onFavoriteButtonPressed(_ photo: PhotoEntity) {
+        if photo.isFavorite {
+            alert = .confirmRemovedFavorite(confirmedAction: { [weak self] in
+                self?.toggleFavorite(photo)
+            })
+        } else {
+            toggleFavorite(photo)
+        }
     }
 }

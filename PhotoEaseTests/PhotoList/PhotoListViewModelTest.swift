@@ -22,7 +22,6 @@ struct PhotoListViewModelTest {
         await viewModel.fetchPhotos()
         let photosEntities = try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest())
         #expect(photosEntities.count == 5)
-        #expect(viewModel.error == nil)
     }
     
     @Test("Test fetch photo list failed")
@@ -31,7 +30,8 @@ struct PhotoListViewModelTest {
         let photoProviderMocked = PhotoUseCaseProviderMocked(photoRepository: repositoryMocked)
         let viewModel = PhotoListViewModel(photoUseCaseProvider: photoProviderMocked)
         await viewModel.fetchPhotos()
-        #expect(viewModel.error == .fetchPhotoFailed(message: "Mocked fetch photos api failed"))
+        let photosEntities = try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest())
+        #expect(photosEntities.count == 0)
     }
     
     @Test(

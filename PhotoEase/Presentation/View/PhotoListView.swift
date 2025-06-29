@@ -21,6 +21,7 @@ struct PhotoListView: View {
         }
         .navigationTitle(Text("Photo List"))
         .toolbar(content: toolbarContent)
+        .customAlert(alert: $viewModel.alert)
         .task {
             await viewModel.fetchPhotos()
         }
@@ -58,7 +59,7 @@ struct PhotoListView: View {
                 .fontWeight(.regular)
             Spacer()
             Button {
-                viewModel.toggleFavorite(photo)
+                viewModel.onFavoriteButtonPressed(photo)
             } label: {
                 Image(systemName: photo.isFavorite ? "star.fill" : "star")
             }

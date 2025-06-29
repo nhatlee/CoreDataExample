@@ -45,6 +45,9 @@
 		DCD087472E1027470083DC22 /* DataBaseConvertible.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCD087462E1027470083DC22 /* DataBaseConvertible.swift */; };
 		DCD087492E1028E10083DC22 /* PhotoModel+Mocked.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCD087482E1028E10083DC22 /* PhotoModel+Mocked.swift */; };
 		DCFBDB092E10D0770070DE46 /* PhotosMocked.json in Resources */ = {isa = PBXBuildFile; fileRef = DCFBDB082E10D0770070DE46 /* PhotosMocked.json */; };
+		DCFBDB0D2E10E5F80070DE46 /* CustomAlertProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCFBDB0C2E10E5F80070DE46 /* CustomAlertProtocol.swift */; };
+		DCFBDB122E10E66B0070DE46 /* Binding+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCFBDB112E10E66B0070DE46 /* Binding+Extension.swift */; };
+		DCFBDB152E10E6E00070DE46 /* PhotoListViewError.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCFBDB142E10E6E00070DE46 /* PhotoListViewError.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -103,6 +106,9 @@
 		DCD087462E1027470083DC22 /* DataBaseConvertible.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataBaseConvertible.swift; sourceTree = "<group>"; };
 		DCD087482E1028E10083DC22 /* PhotoModel+Mocked.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhotoModel+Mocked.swift"; sourceTree = "<group>"; };
 		DCFBDB082E10D0770070DE46 /* PhotosMocked.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = PhotosMocked.json; sourceTree = "<group>"; };
+		DCFBDB0C2E10E5F80070DE46 /* CustomAlertProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomAlertProtocol.swift; sourceTree = "<group>"; };
+		DCFBDB112E10E66B0070DE46 /* Binding+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Binding+Extension.swift"; sourceTree = "<group>"; };
+		DCFBDB142E10E6E00070DE46 /* PhotoListViewError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoListViewError.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -197,6 +203,7 @@
 		DC6EE0CF2E0F81B10096CA43 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				DCFBDB102E10E63B0070DE46 /* Binding */,
 				DC6EE0D22E0F82B30096CA43 /* CommonView */,
 			);
 			path = Utilities;
@@ -207,6 +214,7 @@
 			children = (
 				DC6EE0D02E0F81DD0096CA43 /* ImageLoader.swift */,
 				DC6EE0FE2E0FC66F0096CA43 /* FavoriteButtton.swift */,
+				DCFBDB0A2E10E5D50070DE46 /* Alert */,
 			);
 			path = CommonView;
 			sourceTree = "<group>";
@@ -358,6 +366,7 @@
 		DC8AA5472E0F6D3700D771B0 /* Presentation */ = {
 			isa = PBXGroup;
 			children = (
+				DCFBDB132E10E6D40070DE46 /* Model */,
 				DC8AA5552E0F73B500D771B0 /* ViewModel */,
 				DC8AA5542E0F73B000D771B0 /* View */,
 			);
@@ -423,6 +432,30 @@
 				DC8AA54A2E0F6E9E00D771B0 /* Repositories */,
 			);
 			path = Data;
+			sourceTree = "<group>";
+		};
+		DCFBDB0A2E10E5D50070DE46 /* Alert */ = {
+			isa = PBXGroup;
+			children = (
+				DCFBDB0C2E10E5F80070DE46 /* CustomAlertProtocol.swift */,
+			);
+			path = Alert;
+			sourceTree = "<group>";
+		};
+		DCFBDB102E10E63B0070DE46 /* Binding */ = {
+			isa = PBXGroup;
+			children = (
+				DCFBDB112E10E66B0070DE46 /* Binding+Extension.swift */,
+			);
+			path = Binding;
+			sourceTree = "<group>";
+		};
+		DCFBDB132E10E6D40070DE46 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				DCFBDB142E10E6E00070DE46 /* PhotoListViewError.swift */,
+			);
+			path = Model;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -561,10 +594,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DCFBDB152E10E6E00070DE46 /* PhotoListViewError.swift in Sources */,
 				DC8AA54D2E0F6ED100D771B0 /* PhotoModel.swift in Sources */,
 				DC6EE0EA2E0FB2AB0096CA43 /* DependencyContainer.swift in Sources */,
 				DC6EE0E02E0F9ABF0096CA43 /* PhotosRequest.swift in Sources */,
 				DC6EE0DE2E0F969A0096CA43 /* APIRouter.swift in Sources */,
+				DCFBDB122E10E66B0070DE46 /* Binding+Extension.swift in Sources */,
+				DCFBDB0D2E10E5F80070DE46 /* CustomAlertProtocol.swift in Sources */,
 				DC6EE11E2E0FCA830096CA43 /* DataBaseManager.swift in Sources */,
 				DC8AA5572E0F73E000D771B0 /* PhotoListViewModel.swift in Sources */,
 				DC6EE0D82E0F93C00096CA43 /* NetworkManager.swift in Sources */,
