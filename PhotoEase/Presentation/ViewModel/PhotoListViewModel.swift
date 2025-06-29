@@ -6,6 +6,8 @@
 //
 
 import Foundation
+import CoreData
+import Combine
 
 @Observable
 final class PhotoListViewModel {
@@ -16,8 +18,39 @@ final class PhotoListViewModel {
     var isFavoriteOnly: Bool = false
     var alert: PhotoListViewAlert?
     
+    var isShowFavoriteList = false {
+        didSet {
+            fetchFovritePhotosFromDataBase()
+        }
+    }
+    var favoritePhotos: [PhotoEntity] = []
+    
+    @ObservationIgnored
+    var favoriteTask: Task<Void, Never>? {
+        didSet {
+            oldValue?.cancel()
+        }
+    }
+    
     init(photoUseCaseProvider: PhotoUseCaseProvider) {
         self.photoUseCaseProvider = photoUseCaseProvider
+    }
+    
+    func onViewDisappear() {
+        favoriteTask?.cancel()
+    }
+    
+    private func fetchFovritePhotosFromDataBase() {
+        guard isFavoriteOnly else { return }
+        
+        favoriteTask = Task {
+            guard !Task.isCancelled else { return }
+            do {
+                favoritePhotos = try await photoUseCaseProvider.fetchFavoritePhotos()
+            } catch {
+                alert = .fetchFavoritePhotosFailed(message: error.localizedDescription)
+            }
+        }
     }
     
     func fetchPhotos() async {

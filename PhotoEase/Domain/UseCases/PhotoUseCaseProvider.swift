@@ -9,6 +9,7 @@ import Foundation
 protocol PhotoUseCaseProvider {
     func fetchPhotoList() async throws
     func togglePhotoFavorite(_ photo: PhotoEntity)
+    func fetchFavoritePhotos() async throws -> [PhotoEntity]
 }
 
 final class PhotoUseCaseProviderImplement: PhotoUseCaseProvider {
@@ -24,5 +25,9 @@ final class PhotoUseCaseProviderImplement: PhotoUseCaseProvider {
     
     func togglePhotoFavorite(_ photo: PhotoEntity) {
         photoRepository.togglePhotoFavorite(photo)
+    }
+    
+    func fetchFavoritePhotos() async throws -> [PhotoEntity] {
+        try await photoRepository.fetchFavoritePhotos()
     }
 }

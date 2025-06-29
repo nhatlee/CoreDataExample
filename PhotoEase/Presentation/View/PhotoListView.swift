@@ -25,22 +25,39 @@ struct PhotoListView: View {
         .task {
             await viewModel.fetchPhotos()
         }
+        .onDisappear {
+            viewModel.onViewDisappear()
+        }
     }
     
     private func toolbarContent() -> some ToolbarContent {
         ToolbarItem(placement: .navigationBarTrailing) {
             FavoriteButtton(isFavorite: $viewModel.isFavoriteOnly) {
-                
+                viewModel.isShowFavoriteList.toggle()
             }
         }
     }
     
+    @ViewBuilder
     private var photoListView: some View {
-        List {
-            ForEach(photos, id: \.id) { photo in
-                photoRow(photo)
-                .listRowInsets(EdgeInsets())
+        if viewModel.isFavoriteOnly {
+            myListView {
+                ForEach(viewModel.favoritePhotos, id: \.id) { photo in
+                    photoRow(photo)
+                }
             }
+        } else {
+            myListView {
+                ForEach(photos, id: \.id) { photo in
+                    photoRow(photo)
+                }
+            }
+        }
+    }
+    
+    private func myListView<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        List {
+            content()
         }
         .listStyle(.plain)
         .refreshable {
@@ -67,6 +84,7 @@ struct PhotoListView: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
+        .listRowInsets(EdgeInsets())
     }
 }
 
