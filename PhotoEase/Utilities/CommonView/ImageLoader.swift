@@ -28,7 +28,7 @@ struct PhotoImageLoaderView: View {
         } else {
             EmptyView()
                 .onAppear {
-                    logger.debug("eurl")
+                    logger.debug("Load image failed.")
                 }
         }
         

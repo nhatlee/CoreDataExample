@@ -9,14 +9,12 @@ import SwiftUI
 enum PhotoAlert {
     case fetchPhotoFailed(message: String)
     case confirmRemovedFavorite(confirmedAction: () -> Void)
-    case toggleFavoriteFailed(message: String)
 }
 
 extension PhotoAlert: CustomAlertProtocol {
     var title: String {
         switch self {
-        case .fetchPhotoFailed,
-                .toggleFavoriteFailed:
+        case .fetchPhotoFailed:
             return "Error"
         case .confirmRemovedFavorite:
             return ""
@@ -24,8 +22,7 @@ extension PhotoAlert: CustomAlertProtocol {
     }
     var subtitle: String? {
         switch self {
-        case .fetchPhotoFailed(let message),
-                .toggleFavoriteFailed(let message):
+        case .fetchPhotoFailed(let message):
             return message
         case .confirmRemovedFavorite:
             return "Are you sure to\ndislike this photo?"
@@ -37,8 +34,7 @@ extension PhotoAlert: CustomAlertProtocol {
     
     @ViewBuilder private var getButtons: some View {
         switch self {
-        case .fetchPhotoFailed,
-                .toggleFavoriteFailed:
+        case .fetchPhotoFailed:
             Button("Close") {}
         case .confirmRemovedFavorite(let onconfirmPressed):
             Button("Cancel", role: .cancel) {}
