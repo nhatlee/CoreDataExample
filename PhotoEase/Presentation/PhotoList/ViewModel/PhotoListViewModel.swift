@@ -20,7 +20,7 @@ final class PhotoListViewModel {
     
     var isShowFavoriteList = false {
         didSet {
-            photoQuery = isShowFavoriteList ? NSPredicate(format: "isFavorite == true") : nil
+            updateQuery()
             noPhotoMessage = isShowFavoriteList ? Constants.noFavoritePhotoMessage : Constants.noPhotoMessage
         }
     }
@@ -29,7 +29,7 @@ final class PhotoListViewModel {
     
     var searchString: String = "" {
         didSet {
-            photoQuery = searchString.isEmpty ? nil : NSPredicate(format: "title CONTAINS[c] %@", searchString)
+            updateQuery()
         }
     }
     
@@ -47,6 +47,20 @@ final class PhotoListViewModel {
         } catch {
             isLoading = false
             self.alert = .fetchPhotoFailed(message: error.localizedDescription)
+        }
+    }
+    
+    func updateQuery() {
+        let isSearching = !searchString.isEmpty
+        switch (isShowFavoriteList, isSearching) {
+        case (false, true):
+            photoQuery = NSPredicate(format: Constants.searchQueryString, searchString)
+        case (false, false):
+            photoQuery = nil
+        case (true, false):
+            photoQuery = NSPredicate(format: Constants.favoriteQueryString)
+        case (true, true):
+            photoQuery = NSPredicate(format: Constants.combinedQueryString, searchString)
         }
     }
 }
