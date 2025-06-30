@@ -8,10 +8,6 @@
 import Foundation
 import Alamofire
 
-struct Constants {
-    static let photoListHostUrl = "jsonplaceholder.typicode.com"
-}
-
 enum PhotosRequest {
     case fetchPhotoList
 }

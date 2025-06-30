@@ -32,6 +32,23 @@ struct PhotoListView: View {
         .onChange(of: viewModel.photoQuery) { _, newValue in
             photos.nsPredicate = newValue
         }
+        .searchable(text: $viewModel.searchString)
+        .overlay {
+            if photos.isEmpty, !viewModel.isLoading {
+                noPhotoView
+            }
+        }
+    }
+    
+    @ViewBuilder
+    private var noPhotoView: some View {
+        if viewModel.searchString.isEmpty {
+            ContentUnavailableView {
+                Label(viewModel.noPhotoMessage, systemImage: "photo.on.rectangle.angled")
+            }
+        } else {
+            ContentUnavailableView.search(text: viewModel.searchString)
+        }
     }
     
     private func toolbarContent() -> some ToolbarContent {

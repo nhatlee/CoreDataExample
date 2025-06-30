@@ -21,10 +21,19 @@ final class PhotoListViewModel {
     var isShowFavoriteList = false {
         didSet {
             photoQuery = isShowFavoriteList ? NSPredicate(format: "isFavorite == true") : nil
+            noPhotoMessage = isShowFavoriteList ? Constants.noFavoritePhotoMessage : Constants.noPhotoMessage
         }
     }
     
     var photoQuery: NSPredicate?
+    
+    var searchString: String = "" {
+        didSet {
+            photoQuery = searchString.isEmpty ? nil : NSPredicate(format: "title CONTAINS[c] %@", searchString)
+        }
+    }
+    
+    var noPhotoMessage = Constants.noPhotoMessage
 
     var photos: [PhotoEntity] = []
     
