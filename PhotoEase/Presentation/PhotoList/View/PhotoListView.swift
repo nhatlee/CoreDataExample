@@ -39,12 +39,17 @@ struct PhotoListView: View {
             FavoriteButtton(isFavorite: $viewModel.isShowFavoriteList)
         }
     }
-    
-    @ViewBuilder
+
     private var photoListView: some View {
         List {
             ForEach(photos, id: \.id) { photo in
-                photoRow(photo)
+                PhotoRow(
+                    title: photo.title,
+                    thumbnailUrl: photo.thumbnailUrl,
+                    isFavorite: photo.isFavoriteBinding
+                ) {
+                    viewModel.onFavoriteButtonPressed(photo)
+                }
             }
         }
         .listStyle(.plain)
@@ -52,37 +57,12 @@ struct PhotoListView: View {
             await viewModel.fetchPhotos()
         }
     }
-    
-    private func photoRow(_ photo: PhotoEntity) -> some View {
-        HStack(spacing: 8) {
-            PhotoImageLoaderView(photo.thumbnailUrl)
-                .frame(maxWidth: 60, maxHeight: 60)
-                .clipShape(Circle())
-            
-            Text(photo.title)
-                .font(.title3)
-                .fontWeight(.regular)
-            Spacer()
-            favoriteButtonView(photo)
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .listRowInsets(EdgeInsets())
-    }
-    
-    private func favoriteButtonView(_ photo: PhotoEntity) -> some View {
-        Button {
-            viewModel.onFavoriteButtonPressed(photo)
-        } label: {
-            Image(systemName: photo.isFavorite ? "star.fill" : "star")
-        }
-        .symbolEffect(.bounce, value: photo.isFavorite)
-    }
 }
 
 #Preview {
+    @Previewable @State var photo = DataBaseManager.preview.container.viewContext
     NavigationStack {
         PhotoListView()
-//            .environment(\.managedObjectContext, DataBaseManager.preview.container.viewContext)
+            .environment(\.managedObjectContext, DataBaseManager.preview.container.viewContext)
     }
 }

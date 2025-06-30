@@ -54,7 +54,7 @@ struct PhotoListViewModelTest {
         #expect(photo.isFavorite == false)
         
         /// Add photo to favorite
-        await viewModel.toggleFavorite(photo)
+        viewModel.toggleFavorite(photo)
         guard let favoritePhoto =  try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest(id: photo.id)).first else {
             Issue.record("List empty")
             return
@@ -62,7 +62,7 @@ struct PhotoListViewModelTest {
         #expect(favoritePhoto.isFavorite == true)
         
         /// Remove photo from favorite
-        await viewModel.toggleFavorite(photo)
+        viewModel.toggleFavorite(photo)
         
         guard let normalPhoto = try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest(id: photo.id)).first else {
             Issue.record("List empty")

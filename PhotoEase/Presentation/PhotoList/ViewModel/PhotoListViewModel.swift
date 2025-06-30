@@ -7,7 +7,7 @@
 
 import Foundation
 import CoreData
-import Combine
+import SwiftUI
 
 @MainActor @Observable
 final class PhotoListViewModel {
@@ -54,31 +54,16 @@ final class PhotoListViewModel {
     func onFavoriteButtonPressed(_ photo: PhotoEntity) {
         if photo.isFavorite {
             alert = .confirmRemovedFavorite(confirmedAction: { [weak self] in
-                guard let self else { return }
-                asyncTask {
-                    await self.toggleFavorite(photo)
-                }
+                self?.toggleFavorite(photo)
             })
         } else {
-            asyncTask {
-                await self.toggleFavorite(photo)
-            }
+            toggleFavorite(photo)
         }
     }
     
-    func toggleFavorite(_ photo: PhotoEntity) async {
-        do {
-            try await photoUseCaseProvider.togglePhotoFavorite(photo)
-        } catch {
-            alert = .toggleFavoriteFailed(message: error.localizedDescription)
+    func toggleFavorite(_ photo: PhotoEntity) {
+        withAnimation {
+            photo.isFavoriteBinding.wrappedValue.toggle()
         }
-    }
-    
-    private func asyncTask(_ perform: @Sendable @escaping () async -> Void) {
-        let task = Task {
-            guard !Task.isCancelled else { return }
-            await perform()
-        }
-        tasks.append(task)
     }
 }

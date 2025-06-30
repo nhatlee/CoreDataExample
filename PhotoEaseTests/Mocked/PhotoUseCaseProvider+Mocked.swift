@@ -17,8 +17,4 @@ class PhotoUseCaseProviderMocked: PhotoUseCaseProvider {
     func fetchPhotoList() async throws {
         try await photoRepository.fetchPhotos()
     }
-    
-    func togglePhotoFavorite(_ photo: PhotoEntity) async throws {
-        try await photoRepository.togglePhotoFavorite(photo)
-    }
 }

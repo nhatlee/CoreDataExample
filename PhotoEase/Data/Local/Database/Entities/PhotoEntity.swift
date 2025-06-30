@@ -6,6 +6,7 @@
 //
 
 import CoreData
+import SwiftUI
 
 final class PhotoEntity: NSManagedObject {
     @NSManaged var albumId: Int64
@@ -17,6 +18,16 @@ final class PhotoEntity: NSManagedObject {
 }
 
 extension PhotoEntity {
+    var isFavoriteBinding: Binding<Bool> {
+        Binding<Bool>(
+            get: { self.isFavorite },
+            set: { newValue in
+                self.isFavorite = newValue
+                try? self.managedObjectContext?.save()
+            }
+        )
+    }
+    
     @discardableResult
     static func makePreviews(count: Int) -> [PhotoEntity] {
         var photosEntites = [PhotoEntity]()

@@ -15,10 +15,4 @@ class PhotDatabaseServiceMocked: PhotoDatabaseService {
     func importPhotos(from propertiesList: [PhotoModel]) async throws {
         try await databaseManager.importData(from: propertiesList)
     }
-    
-    func togglePhotoFavorite(_ photo: PhotoEntity) async throws {
-       try await databaseManager.update {
-            photo.isFavorite.toggle()
-        }
-    }
 }
