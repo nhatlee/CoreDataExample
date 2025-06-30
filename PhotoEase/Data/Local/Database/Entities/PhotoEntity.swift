@@ -19,13 +19,15 @@ final class PhotoEntity: NSManagedObject {
 
 extension PhotoEntity {
     var isFavoriteBinding: Binding<Bool> {
-        Binding<Bool>(
-            get: { self.isFavorite },
-            set: { newValue in
-                self.isFavorite = newValue
-                try? self.managedObjectContext?.save()
-            }
-        )
+        withAnimation {
+            Binding<Bool>(
+                get: { self.isFavorite },
+                set: { newValue in
+                    self.isFavorite = newValue
+                    try? self.managedObjectContext?.save()
+                }
+            )
+        }
     }
     
     @discardableResult
@@ -42,13 +44,6 @@ extension PhotoEntity {
             photosEntites.append(photo)
         }
         return photosEntites
-    }
-    
-    static func fetchFavoriteRequest() -> NSFetchRequest<PhotoEntity> {
-        let fetchRequest = NSFetchRequest<PhotoEntity>(entityName: "PhotoEntity")
-        fetchRequest.predicate = NSPredicate(format: "isFavorite == true")
-        fetchRequest.sortDescriptors = [NSSortDescriptor(keyPath: \PhotoEntity.id, ascending: true)]
-        return fetchRequest
     }
     
     static func fetchRequest(id: Int64) -> NSFetchRequest<PhotoEntity> {

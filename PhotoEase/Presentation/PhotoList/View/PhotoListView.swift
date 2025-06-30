@@ -4,6 +4,8 @@ import CoreData
 struct PhotoListView: View {
     @State var viewModel: PhotoListViewModel
     
+    @Environment(\.navigation) private var navigation
+    
     @FetchRequest(sortDescriptors: [SortDescriptor(\.id, order: .forward)])
     private var photos: FetchedResults<PhotoEntity>
     
@@ -35,6 +37,12 @@ struct PhotoListView: View {
                 noPhotoView
             }
         }
+        .navigationDestination(for: PhotoNavigation.self) { destination in
+            switch destination {
+            case .detail(let photo):
+                PhotoDetailView(photo: photo)
+            }
+        }
     }
     
     @ViewBuilder
@@ -50,7 +58,7 @@ struct PhotoListView: View {
     
     private func toolbarContent() -> some ToolbarContent {
         ToolbarItem(placement: .navigationBarTrailing) {
-            FavoriteButtton(isFavorite: $viewModel.isShowFavoriteList)
+            FavoriteFilterButtton(isFavorite: $viewModel.isShowFavoriteList)
         }
     }
 
@@ -60,10 +68,11 @@ struct PhotoListView: View {
                 PhotoRow(
                     title: photo.title,
                     thumbnailUrl: photo.thumbnailUrl,
-                    isFavorite: photo.isFavoriteBinding
-                ) {
-                    viewModel.onFavoriteButtonPressed(photo)
-                }
+                    isFavorite: photo.isFavoriteBinding,
+                    onPhotoSelected: {
+                        navigation.path.append(PhotoNavigation.detail(photo: photo))
+                    }
+                )
             }
         }
         .listStyle(.plain)

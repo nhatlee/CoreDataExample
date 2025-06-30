@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct FavoriteButtton: View {
+struct FavoriteFilterButtton: View {
     @Binding var isFavorite: Bool
     var body: some View {
         Button {
@@ -21,5 +21,5 @@ struct FavoriteButtton: View {
 }
 
 #Preview {
-    FavoriteButtton(isFavorite: .constant(true))
+    FavoriteFilterButtton(isFavorite: .constant(true))
 }

@@ -6,13 +6,13 @@
 //
 
 import SwiftUI
-enum PhotoListViewAlert {
+enum PhotoAlert {
     case fetchPhotoFailed(message: String)
     case confirmRemovedFavorite(confirmedAction: () -> Void)
     case toggleFavoriteFailed(message: String)
 }
 
-extension PhotoListViewAlert: CustomAlertProtocol {
+extension PhotoAlert: CustomAlertProtocol {
     var title: String {
         switch self {
         case .fetchPhotoFailed,

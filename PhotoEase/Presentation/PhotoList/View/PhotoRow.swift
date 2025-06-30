@@ -11,10 +11,20 @@ struct PhotoRow: View {
     let thumbnailUrl: String
     @Binding var isFavorite: Bool
     
-    var onFavoriteButtonPressed: (() -> Void)?
+    var onPhotoSelected: (() -> Void)?
     
     var body: some View {
         HStack(spacing: 8) {
+            content
+            FavoriteToggleButtonView(isFavorite: $isFavorite)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .listRowInsets(EdgeInsets())
+    }
+    
+    private var content: some View {
+        Group {
             PhotoImageLoaderView(thumbnailUrl)
                 .frame(maxWidth: 60, maxHeight: 60)
                 .clipShape(Circle())
@@ -23,24 +33,14 @@ struct PhotoRow: View {
                 .font(.title3)
                 .fontWeight(.regular)
             Spacer()
-            favoriteButtonView()
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .listRowInsets(EdgeInsets())
-    }
-    
-    private func favoriteButtonView() -> some View {
-        Button {
-            onFavoriteButtonPressed?()
-        } label: {
-            Image(systemName: isFavorite ? "star.fill" : "star")
+        .onTapGesture {
+            onPhotoSelected?()
         }
-        .symbolEffect(.bounce, value: isFavorite)
     }
 }
 
 #Preview {
     @Previewable @State var photo = PhotoEntity.preview
-    PhotoRow(title: photo.title, thumbnailUrl: photo.thumbnailUrl, isFavorite: photo.isFavoriteBinding, onFavoriteButtonPressed: nil)
+    PhotoRow(title: photo.title, thumbnailUrl: photo.thumbnailUrl, isFavorite: photo.isFavoriteBinding)
 }

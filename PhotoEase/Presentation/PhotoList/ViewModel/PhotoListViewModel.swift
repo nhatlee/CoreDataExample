@@ -16,7 +16,7 @@ final class PhotoListViewModel {
     
     var isLoading = false
 
-    var alert: PhotoListViewAlert?
+    var alert: PhotoAlert?
     
     var isShowFavoriteList = false {
         didSet {
@@ -47,22 +47,6 @@ final class PhotoListViewModel {
         } catch {
             isLoading = false
             self.alert = .fetchPhotoFailed(message: error.localizedDescription)
-        }
-    }
-    
-    func onFavoriteButtonPressed(_ photo: PhotoEntity) {
-        if photo.isFavorite {
-            alert = .confirmRemovedFavorite(confirmedAction: { [weak self] in
-                self?.toggleFavorite(photo)
-            })
-        } else {
-            toggleFavorite(photo)
-        }
-    }
-    
-    func toggleFavorite(_ photo: PhotoEntity) {
-        withAnimation {
-            photo.isFavoriteBinding.wrappedValue.toggle()
         }
     }
 }
