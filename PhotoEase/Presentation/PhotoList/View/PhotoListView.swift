@@ -25,6 +25,7 @@ struct PhotoListView: View {
         .navigationTitle(Text("Photo List"))
         .toolbar(content: toolbarContent)
         .customAlert(alert: $viewModel.alert)
+        .onDisappear { viewModel.isShowFavoriteList = false }
         .task {
             await viewModel.fetchPhotos()
         }
