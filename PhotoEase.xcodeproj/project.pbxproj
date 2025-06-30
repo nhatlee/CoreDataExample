@@ -366,9 +366,7 @@
 		DC8AA5472E0F6D3700D771B0 /* Presentation */ = {
 			isa = PBXGroup;
 			children = (
-				DCFBDB132E10E6D40070DE46 /* Model */,
-				DC8AA5552E0F73B500D771B0 /* ViewModel */,
-				DC8AA5542E0F73B000D771B0 /* View */,
+				DCFBDB162E1136E30070DE46 /* PhotoList */,
 			);
 			path = Presentation;
 			sourceTree = "<group>";
@@ -456,6 +454,16 @@
 				DCFBDB142E10E6E00070DE46 /* PhotoListViewError.swift */,
 			);
 			path = Model;
+			sourceTree = "<group>";
+		};
+		DCFBDB162E1136E30070DE46 /* PhotoList */ = {
+			isa = PBXGroup;
+			children = (
+				DCFBDB132E10E6D40070DE46 /* Model */,
+				DC8AA5552E0F73B500D771B0 /* ViewModel */,
+				DC8AA5542E0F73B000D771B0 /* View */,
+			);
+			path = PhotoList;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */

@@ -29,6 +29,9 @@ struct PhotoListView: View {
         .onDisappear {
             viewModel.onViewDisappear()
         }
+        .onChange(of: viewModel.photoQuery) { _, newValue in
+            photos.nsPredicate = newValue
+        }
     }
     
     private func toolbarContent() -> some ToolbarContent {
@@ -39,24 +42,10 @@ struct PhotoListView: View {
     
     @ViewBuilder
     private var photoListView: some View {
-        if viewModel.isShowFavoriteList {
-            myListView {
-                ForEach(viewModel.favoritePhotos, id: \.id) { photo in
-                    photoRow(photo)
-                }
-            }
-        } else {
-            myListView {
-                ForEach(photos, id: \.id) { photo in
-                    photoRow(photo)
-                }
-            }
-        }
-    }
-    
-    private func myListView<Content: View>(@ViewBuilder content: () -> Content) -> some View {
         List {
-            content()
+            ForEach(photos, id: \.id) { photo in
+                photoRow(photo)
+            }
         }
         .listStyle(.plain)
         .refreshable {
@@ -74,16 +63,20 @@ struct PhotoListView: View {
                 .font(.title3)
                 .fontWeight(.regular)
             Spacer()
-            Button {
-                viewModel.onFavoriteButtonPressed(photo)
-            } label: {
-                Image(systemName: photo.isFavorite ? "star.fill" : "star")
-            }
-            .symbolEffect(.bounce, value: photo.isFavorite)
+            favoriteButtonView(photo)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
         .listRowInsets(EdgeInsets())
+    }
+    
+    private func favoriteButtonView(_ photo: PhotoEntity) -> some View {
+        Button {
+            viewModel.onFavoriteButtonPressed(photo)
+        } label: {
+            Image(systemName: photo.isFavorite ? "star.fill" : "star")
+        }
+        .symbolEffect(.bounce, value: photo.isFavorite)
     }
 }
 

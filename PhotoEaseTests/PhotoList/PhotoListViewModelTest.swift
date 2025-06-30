@@ -54,40 +54,20 @@ struct PhotoListViewModelTest {
         #expect(photo.isFavorite == false)
         
         /// Add photo to favorite
-        await viewModel.perforToggleFavorite(photo)
-        guard let favoritePhoto =  try await dataBaseManager.fetchList(request: PhotoEntity.fetchRequest(id: photo.id)).first else {
+        await viewModel.toggleFavorite(photo)
+        guard let favoritePhoto =  try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest(id: photo.id)).first else {
             Issue.record("List empty")
             return
         }
         #expect(favoritePhoto.isFavorite == true)
         
         /// Remove photo from favorite
-        await viewModel.perforToggleFavorite(photo)
+        await viewModel.toggleFavorite(photo)
         
-        let normalPhoto =  try await dataBaseManager.fetchList(request: PhotoEntity.fetchRequest(id: photo.id)).first!
-        #expect(normalPhoto.isFavorite == false)
-    }
-    
-    @Test(
-        "Test fetch favorite photos from database",
-        .disabled("Will need check how to mock favorite photos")
-    )
-    func testFetchFavoritePhotosFromDatabase() async throws {
-        let viewModel = getViewModel()
-        await viewModel.fetchPhotos()
-        let photos = try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest())
-        guard let photo = photos.first as? PhotoEntity else {
+        guard let normalPhoto = try dataBaseManager.container.viewContext.fetch(PhotoEntity.fetchRequest(id: photo.id)).first else {
             Issue.record("List empty")
             return
         }
-        #expect(photo.isFavorite == false)
-        /// Add photo to favorite
-        await viewModel.perforToggleFavorite(photo)
-        /// Show list favorite photo
-        viewModel.fetchFavoritePhotosFromDataBase()
-        /// Add waiting time for the result
-        try await Task.sleep(for: .seconds(1))
-        #expect(viewModel.favoritePhotos.count == 1)
+        #expect(normalPhoto.isFavorite == false)
     }
-
 }

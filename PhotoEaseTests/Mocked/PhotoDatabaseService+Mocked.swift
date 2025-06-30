@@ -21,9 +21,4 @@ class PhotDatabaseServiceMocked: PhotoDatabaseService {
             photo.isFavorite.toggle()
         }
     }
-    
-    func fetchFavoritePhotos() async throws -> [PhotoEntity] {
-        let request = PhotoEntity.fetchFavoriteRequest()
-        return try await databaseManager.fetchList(request: request)
-    }
 }

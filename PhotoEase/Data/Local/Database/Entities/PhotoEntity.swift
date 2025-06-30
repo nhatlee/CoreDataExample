@@ -25,7 +25,7 @@ extension PhotoEntity {
             let photo = PhotoEntity(context: viewContext)
             photo.albumId = Int64(index)
             photo.id = Int64(index)
-            photo.title = "Photo title \(index)"
+            photo.title = "accusamus beatae ad facilis cum similique qui sunt \(index)"
             photo.url = "https://dummyimage.com/600/92c952"
             photo.thumbnailUrl = "https://dummyimage.com/150/92c952"
             photosEntites.append(photo)
@@ -44,6 +44,10 @@ extension PhotoEntity {
         let fetchRequest = NSFetchRequest<PhotoEntity>(entityName: "PhotoEntity")
         fetchRequest.predicate = NSPredicate(format: "id == %lld", id)
         return fetchRequest
+    }
+    
+    static var preview: PhotoEntity {
+        makePreviews(count: 1)[0]
     }
 
 }
