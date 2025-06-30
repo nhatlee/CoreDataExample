@@ -26,9 +26,6 @@ struct PhotoListView: View {
         .task {
             await viewModel.fetchPhotos()
         }
-        .onDisappear {
-            viewModel.onViewDisappear()
-        }
         .onChange(of: viewModel.photoQuery) { _, newValue in
             photos.nsPredicate = newValue
         }

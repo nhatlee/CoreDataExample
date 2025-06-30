@@ -34,19 +34,9 @@ final class PhotoListViewModel {
     }
     
     var noPhotoMessage = Constants.noPhotoMessage
-
-    var photos: [PhotoEntity] = []
-    
-    @ObservationIgnored
-    var tasks: [Task<Void, Never>] = []
     
     init(photoUseCaseProvider: PhotoUseCaseProvider) {
         self.photoUseCaseProvider = photoUseCaseProvider
-    }
-    
-    func onViewDisappear() {
-        tasks.forEach { $0.cancel() }
-        tasks.removeAll()
     }
     
     func fetchPhotos() async {

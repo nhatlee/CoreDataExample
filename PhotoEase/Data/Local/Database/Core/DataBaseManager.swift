@@ -79,18 +79,6 @@ final class DataBaseManager {
         }
     }
     
-    // MARK: Update
-    func update(_ perform: @escaping () -> Void) async throws {
-        let viewContext = container.viewContext
-        logger.debug("Start updating ...")
-
-        try await viewContext.perform { [weak self] in
-            perform()
-            try viewContext.save()
-            self?.logger.debug("Saved successfully.")
-        }
-    }
-    
     // MARK - Import data
     /// Uses `NSBatchInsertRequest` to import a JSON dictionary into the Core Data store on a private queue.
     func importData(from propertiesList: [DataBaseConvertible]) async throws {

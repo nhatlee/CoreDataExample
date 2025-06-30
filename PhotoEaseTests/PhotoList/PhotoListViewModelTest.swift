@@ -83,19 +83,27 @@ struct PhotoListViewModelTest {
         #expect(photo.isFavorite == true)
     }
     
-    @Test("Test remove favorite button pressed")
-    func testRemoveFavoriteButtonPressed() async throws {
+    @Test("Test remove favorite button pressed", arguments: [true , false])
+    func testRemoveFavoriteButtonPressed(isCancelButtonPressed: Bool) async throws {
         let viewModel = getViewModel()
         let photos = try viewContext.fetch(PhotoEntity.fetchRequest())
         guard let photo = photos.last as? PhotoEntity else {
             Issue.record("List empty")
             return
         }
-        viewModel.toggleFavorite(photo)
-        #expect(photo.isFavorite == true)
+        photo.isFavoriteBinding.wrappedValue = true
         viewModel.onFavoriteButtonPressed(photo)
-        if case .confirmRemovedFavorite = viewModel.alert {} else {
+        if case .confirmRemovedFavorite = viewModel.alert {
+            if !isCancelButtonPressed {
+                viewModel.toggleFavorite(photo)
+            }
+        } else {
             Issue.record("Unexpected result: \(String(describing: viewModel.alert))")
+        }
+        if isCancelButtonPressed {
+            #expect(photo.isFavorite == true)
+        } else {
+            #expect(photo.isFavorite == false)
         }
         #expect(viewModel.alert != nil)
     }
