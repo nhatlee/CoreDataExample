@@ -7,24 +7,18 @@
 
 import Foundation
 
-enum NetworkError: LocalizedError {
-    case invalidResponse
+enum NetworkError: LocalizedError, CaseIterable {
     case unauthorized
     case serverError
-    case badRequest
     case invalidURL
     case decodeFailed
     
     var errorDescription: String? {
         switch self {
-        case .invalidResponse:
-            return "Invalid response format!"
         case .unauthorized:
             return "Unauthorized access, please check your token!"
         case .serverError:
             return "Server error, please retry later!"
-        case .badRequest:
-            return "Bad request!"
         case .invalidURL:
             return "Invalid URL!"
         case .decodeFailed:
