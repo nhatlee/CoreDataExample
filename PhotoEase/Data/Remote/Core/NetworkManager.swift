@@ -17,19 +17,14 @@ enum NetworkErrorCode: Int {
 final class NetworkManager {
     private let logger = Logger(subsystem: "com.slasify.PhotoEase", category: "NetworkManager")
     static let shared = NetworkManager()
-    
+
     private lazy var session: Session = {
         let config = URLSessionConfiguration.af.default
         config.timeoutIntervalForRequest = 60
         return Session(configuration: config)
     }()
-    
+
     func fetch<T: Decodable>(_ router: APIRouter) async throws(NetworkError) -> T {
-        #if DEBUG
-        logger.debug("Fetch mocked data.")
-        return parseMockedData()
-        #else
-        
         let response = await session.request(router)
             .validate()
             .serializingDecodable(T.self)
@@ -53,16 +48,16 @@ final class NetworkManager {
                 throw NetworkError.serverError
             }
         }
-        #endif
     }
-    
+
     /// When call real api many time we'll reach the rate limit
     /// So we mocked data while testing
-    func parseMockedData<T: Decodable>() -> T {
-        let url = Bundle.main.url(forResource: "PhotosMocked", withExtension: "json")!
-        let data = try! Data(contentsOf: url)
-        let decoder = JSONDecoder()
-        let jsonData = try! decoder.decode(T.self, from: data)
-        return jsonData
-    }
+    /// Uncomment this function to mock data when reached the rated limit
+//    func parseMockedData<T: Decodable>() -> T {
+//        let url = Bundle.main.url(forResource: "PhotosMocked", withExtension: "json")!
+//        let data = try! Data(contentsOf: url)
+//        let decoder = JSONDecoder()
+//        let jsonData = try! decoder.decode(T.self, from: data)
+//        return jsonData
+//    }
 }
