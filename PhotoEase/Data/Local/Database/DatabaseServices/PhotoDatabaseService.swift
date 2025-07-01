@@ -13,7 +13,11 @@ protocol PhotoDatabaseService {
 }
 
 final class PhotoDataBaseServiceImplement: PhotoDatabaseService {
-    private let manager = DataBaseManager.shared
+    private let manager: DataBaseManager
+    
+    init(manager: DataBaseManager = DataBaseManager.shared) {
+        self.manager = manager
+    }
 
     func importPhotos(from propertiesList: [PhotoModel]) async throws {
         try await manager.importData(from: propertiesList)
