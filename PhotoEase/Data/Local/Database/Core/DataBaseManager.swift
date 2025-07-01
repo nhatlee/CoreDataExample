@@ -82,7 +82,9 @@ final class DataBaseManager {
     // MARK - Import data
     /// Uses `NSBatchInsertRequest` to import a JSON dictionary into the Core Data store on a private queue.
     func importData(from propertiesList: [DataBaseConvertible]) async throws {
-        guard !propertiesList.isEmpty else { return }
+        guard !propertiesList.isEmpty else {
+            throw DatabaseError.missingData
+        }
 
         let taskContext = newTaskContext()
         // Add name and author to identify source of persistent history changes.

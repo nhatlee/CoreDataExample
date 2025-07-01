@@ -20,6 +20,7 @@
 		DC5897A32E124652003D7389 /* FavoriteToggleButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC5897A22E124652003D7389 /* FavoriteToggleButtonView.swift */; };
 		DC5897A82E1248AA003D7389 /* Navigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC5897A72E1248AA003D7389 /* Navigation.swift */; };
 		DC5897AA2E124978003D7389 /* PhotoNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC5897A92E124978003D7389 /* PhotoNavigation.swift */; };
+		DC640EBC2E1362CB00896A2F /* DatabaseErrorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC640EBB2E1362CB00896A2F /* DatabaseErrorTests.swift */; };
 		DC6EE0CE2E0F817D0096CA43 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = DC6EE0CD2E0F817D0096CA43 /* Kingfisher */; };
 		DC6EE0D12E0F81DD0096CA43 /* ImageLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6EE0D02E0F81DD0096CA43 /* ImageLoader.swift */; };
 		DC6EE0D52E0F92A50096CA43 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = DC6EE0D42E0F92A50096CA43 /* Alamofire */; };
@@ -91,6 +92,7 @@
 		DC5897A22E124652003D7389 /* FavoriteToggleButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteToggleButtonView.swift; sourceTree = "<group>"; };
 		DC5897A72E1248AA003D7389 /* Navigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Navigation.swift; sourceTree = "<group>"; };
 		DC5897A92E124978003D7389 /* PhotoNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoNavigation.swift; sourceTree = "<group>"; };
+		DC640EBB2E1362CB00896A2F /* DatabaseErrorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseErrorTests.swift; sourceTree = "<group>"; };
 		DC6EE0D02E0F81DD0096CA43 /* ImageLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageLoader.swift; sourceTree = "<group>"; };
 		DC6EE0D72E0F93C00096CA43 /* NetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
 		DC6EE0D92E0F961A0096CA43 /* NetworkError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkError.swift; sourceTree = "<group>"; };
@@ -198,7 +200,8 @@
 		543EF8E72CF4662600069F25 /* PhotoEaseTests */ = {
 			isa = PBXGroup;
 			children = (
-				DC72D12B2E12886A00FE6E7D /* PhotoAlert */,
+				DC640EBA2E1362BD00896A2F /* Enums */,
+				DC640EBD2E13666C00896A2F /* PhotoAlert */,
 				DC6EE0F62E0FBED50096CA43 /* PhotoList */,
 				DC6EE0F52E0FBEA20096CA43 /* Mocked */,
 				543EF8E82CF4662600069F25 /* PhotoEaseTests.swift */,
@@ -237,6 +240,22 @@
 				DC5897A22E124652003D7389 /* FavoriteToggleButtonView.swift */,
 			);
 			path = FavoriteToggleButton;
+			sourceTree = "<group>";
+		};
+		DC640EBA2E1362BD00896A2F /* Enums */ = {
+			isa = PBXGroup;
+			children = (
+				DC640EBB2E1362CB00896A2F /* DatabaseErrorTests.swift */,
+			);
+			path = Enums;
+			sourceTree = "<group>";
+		};
+		DC640EBD2E13666C00896A2F /* PhotoAlert */ = {
+			isa = PBXGroup;
+			children = (
+				DC72D12C2E12889300FE6E7D /* PhotoAlertTests.swift */,
+			);
+			path = PhotoAlert;
 			sourceTree = "<group>";
 		};
 		DC6EE0CF2E0F81B10096CA43 /* Utilities */ = {
@@ -383,14 +402,6 @@
 				DC6EE1292E0FD0680096CA43 /* PhotoEntity.swift */,
 			);
 			path = Entities;
-			sourceTree = "<group>";
-		};
-		DC72D12B2E12886A00FE6E7D /* PhotoAlert */ = {
-			isa = PBXGroup;
-			children = (
-				DC72D12C2E12889300FE6E7D /* PhotoAlertTests.swift */,
-			);
-			path = PhotoAlert;
 			sourceTree = "<group>";
 		};
 		DC8AA5452E0F6D1300D771B0 /* App */ = {
@@ -694,6 +705,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DC640EBC2E1362CB00896A2F /* DatabaseErrorTests.swift in Sources */,
 				543EF8E92CF4662600069F25 /* PhotoEaseTests.swift in Sources */,
 				DC6EE0F42E0FBE630096CA43 /* PhotoListViewModelTest.swift in Sources */,
 				DCD087492E1028E10083DC22 /* PhotoModel+Mocked.swift in Sources */,
