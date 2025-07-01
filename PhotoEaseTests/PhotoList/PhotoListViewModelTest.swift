@@ -13,7 +13,7 @@ import CoreData
 @MainActor
 struct PhotoListViewModelTest {
     var viewContext = DataBaseManager.preview.container.viewContext
-    
+
     private func getViewModel(_ isMockedAPISuccess: Bool = true) -> PhotoListViewModel {
         let repositoryMocked = PhotoRepositoryMocked(
             remote: PhotoAPIServicesMocked(isMockedSuccess: isMockedAPISuccess),
@@ -22,7 +22,7 @@ struct PhotoListViewModelTest {
         let photoProviderMocked = PhotoUseCaseProviderMocked(photoRepository: repositoryMocked)
         return PhotoListViewModel(photoUseCaseProvider: photoProviderMocked)
     }
-    
+
     @Test("Test fetch photo list failed")
     func testFetchPhotoFailed() async throws {
         let viewModel = getViewModel(false)
@@ -33,7 +33,7 @@ struct PhotoListViewModelTest {
             Issue.record("Unexpected result: \(String(describing: viewModel.alert))")
         }
     }
-    
+
     @Test("Test fetch photo list and save to database successfully")
     func testFetchPhotoSuccess() async throws {
         let viewModel = getViewModel()
@@ -42,11 +42,11 @@ struct PhotoListViewModelTest {
         #expect(photosEntities.count == 5)
         #expect(viewModel.alert == nil)
     }
-    
+
     struct FilterSetting {
         let searchString: String
         let isFilterfavorite: Bool
-        
+
         static let mocked: [FilterSetting] = [
             FilterSetting(searchString: "", isFilterfavorite: false),
             FilterSetting(searchString: "", isFilterfavorite: true),
@@ -59,7 +59,7 @@ struct PhotoListViewModelTest {
         let viewModel = getViewModel()
         viewModel.isShowFavoriteList = setting.isFilterfavorite
         viewModel.searchString = setting.searchString
-        
+
         viewModel.updateQuery()
         let isSearching = !viewModel.searchString.isEmpty
         switch (viewModel.isShowFavoriteList, isSearching) {
@@ -72,6 +72,6 @@ struct PhotoListViewModelTest {
         case (true, true):
             #expect(viewModel.photoQuery == NSPredicate(format: Constants.combinedQueryString, setting.searchString))
         }
-        
+
     }
 }

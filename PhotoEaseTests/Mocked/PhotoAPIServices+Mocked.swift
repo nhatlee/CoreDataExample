@@ -10,7 +10,7 @@ import Foundation
 
 enum MockedAPIError: Error, LocalizedError {
     case fooError
-    
+
     var errorDescription: String? {
         return "Mocked fetch photos api failed"
     }
@@ -19,12 +19,12 @@ enum MockedAPIError: Error, LocalizedError {
 class PhotoAPIServicesMocked: PhotoAPIServices {
     let isMockedSuccess: Bool
     let dataMocked: [PhotoModel]
-    
+
     init(isMockedSuccess: Bool = true, dataMocked: [PhotoModel] = []) {
         self.isMockedSuccess = isMockedSuccess
         self.dataMocked = dataMocked
     }
-    
+
     func fetchPhotoList() async throws -> [PhotoModel] {
         guard isMockedSuccess else {
             throw MockedAPIError.fooError

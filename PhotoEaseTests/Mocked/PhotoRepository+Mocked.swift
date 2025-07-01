@@ -18,7 +18,7 @@ class PhotoRepositoryMocked: PhotoRepository {
         self.remote = remote
         self.databaseService = databaseService
     }
-    
+
     func fetchPhotos() async throws {
         let photos = try await remote.fetchPhotoList()
         try await databaseService.importPhotos(from: photos)

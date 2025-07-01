@@ -16,9 +16,9 @@ struct PhotoModel: Decodable, DataBaseConvertible {
     let title: String
     let url: String
     let thumbnailUrl: String
-    
+
     // The keys must have the same name as the attributes of the PhotoDB entity.
-    //https://via.placeholder.com/150/1673fc to https://via.placeholder.com/150/1673fc
+    // https://via.placeholder.com/150/1673fc to https://via.placeholder.com/150/1673fc
     //
     var dictionaryValue: [String: Any] {
         [

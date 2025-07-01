@@ -28,7 +28,7 @@ extension PhotoAlert: CustomAlertProtocol {
             return "Are you sure to\ndislike this photo?"
         }
     }
-    
+
     var buttons: [AlertButton] {
         switch self {
         case .fetchPhotoFailed:

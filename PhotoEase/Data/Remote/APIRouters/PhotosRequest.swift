@@ -16,14 +16,14 @@ extension PhotosRequest: APIRouter {
     var host: String {
         Constants.photoListHostUrl
     }
-    
+
     var path: String {
         switch self {
         case .fetchPhotoList:
             return "/photos"
         }
     }
-    
+
     var method: HTTPMethod {
         switch self {
         case .fetchPhotoList:

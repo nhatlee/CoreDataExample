@@ -18,13 +18,13 @@ protocol APIRouter: URLRequestConvertible {
 extension APIRouter {
     var headers: [String: String] {
         [
-            "Content-Type":"application/json",
+            "Content-Type": "application/json",
             "Accept": "application/json",
             "Accept-Encoding": "gzip, deflate, br",
             "Connection": "keep-alive"
         ]
     }
-    
+
     func asURLRequest() throws -> URLRequest {
         var components = URLComponents()
         components.scheme = "https"

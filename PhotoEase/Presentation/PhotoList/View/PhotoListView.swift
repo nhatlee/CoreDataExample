@@ -3,17 +3,17 @@ import CoreData
 
 struct PhotoListView: View {
     @State var viewModel: PhotoListViewModel
-    
+
     @Environment(\.navigation) private var navigation
-    
+
     @FetchRequest(sortDescriptors: [SortDescriptor(\.id, order: .forward)])
     private var photos: FetchedResults<PhotoEntity>
-    
+
     init() {
         let photoProvider = DependencyContainer.shared.container.resolve(PhotoUseCaseProvider.self)!
         _viewModel = State(wrappedValue: PhotoListViewModel(photoUseCaseProvider: photoProvider))
     }
-    
+
     var body: some View {
         ZStack {
             photoListView
@@ -45,7 +45,7 @@ struct PhotoListView: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private var noPhotoView: some View {
         if viewModel.searchString.isEmpty {
@@ -56,7 +56,7 @@ struct PhotoListView: View {
             ContentUnavailableView.search(text: viewModel.searchString)
         }
     }
-    
+
     private func toolbarContent() -> some ToolbarContent {
         ToolbarItem(placement: .navigationBarTrailing) {
             FavoriteFilterButtton(isFavorite: $viewModel.isShowFavoriteList)

@@ -29,7 +29,7 @@ extension PhotoEntity {
             )
         }
     }
-    
+
     @discardableResult
     static func makePreviews(count: Int) -> [PhotoEntity] {
         var photosEntites = [PhotoEntity]()
@@ -46,7 +46,7 @@ extension PhotoEntity {
         }
         return photosEntites
     }
-    
+
     static var preview: PhotoEntity {
         makePreviews(count: 1)[0]
     }

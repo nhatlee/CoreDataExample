@@ -13,32 +13,32 @@ import SwiftUI
 final class PhotoListViewModel {
     @ObservationIgnored
     private let photoUseCaseProvider: PhotoUseCaseProvider
-    
+
     var isLoading = false
 
     var alert: PhotoAlert?
-    
+
     var isShowFavoriteList = false {
         didSet {
             updateQuery()
             noPhotoMessage = isShowFavoriteList ? Constants.noFavoritePhotoMessage : Constants.noPhotoMessage
         }
     }
-    
+
     var photoQuery: NSPredicate?
-    
+
     var searchString: String = "" {
         didSet {
             updateQuery()
         }
     }
-    
+
     var noPhotoMessage = Constants.noPhotoMessage
-    
+
     init(photoUseCaseProvider: PhotoUseCaseProvider) {
         self.photoUseCaseProvider = photoUseCaseProvider
     }
-    
+
     func fetchPhotos() async {
         do {
             isLoading = true
@@ -49,7 +49,7 @@ final class PhotoListViewModel {
             self.alert = .fetchPhotoFailed(message: error.localizedDescription)
         }
     }
-    
+
     func updateQuery() {
         let isSearching = !searchString.isEmpty
         switch (isShowFavoriteList, isSearching) {

@@ -9,7 +9,7 @@ import XCTest
 @testable import PhotoEase
 
 final class PhotoDetailViewTest: XCTestCase {
-    
+
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.
         // In UI tests it is usually best to stop immediately when a failure occurs.
@@ -47,7 +47,7 @@ final class PhotoDetailViewTest: XCTestCase {
         let alertSureButton = app.alerts.firstMatch.buttons["Sure"]
         XCTAssertTrue(alertCancelbutton.exists)
         XCTAssertTrue(alertSureButton.exists)
-        
+
         /// Is favorite = true, tap the star button on navigation bar will show alert
         /// Cancel button tap
         alertCancelbutton.tap()
@@ -57,7 +57,7 @@ final class PhotoDetailViewTest: XCTestCase {
         )
         let cancelResult = XCTWaiter().wait(for: [alertDisappearedWhenTapCancel], timeout: 3)
         XCTAssertEqual(cancelResult, .completed, "Alert did not disappear after tapping Cancel")
-        
+
         /// Sure button tap
         favoriteBarButton.tap()
         let confirmAlertShowAgain = app.alerts.firstMatch
@@ -69,7 +69,7 @@ final class PhotoDetailViewTest: XCTestCase {
         )
         let sureResult = XCTWaiter().wait(for: [alertDisappearedWhenTapSure], timeout: 3)
         XCTAssertEqual(sureResult, .completed, "Alert did not disappear after tapping Sure")
-        
+
         /// Now isFavorite = false(pressed sure button above remove the favorite),
         /// tap the star button on navigation bar will NOT show alert
         favoriteBarButton.tap()

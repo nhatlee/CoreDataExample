@@ -13,7 +13,7 @@ class PhotoUseCaseProviderMocked: PhotoUseCaseProvider {
     init(photoRepository: PhotoRepository) {
         self.photoRepository = photoRepository
     }
-    
+
     func fetchPhotoList() async throws {
         try await photoRepository.fetchPhotos()
     }

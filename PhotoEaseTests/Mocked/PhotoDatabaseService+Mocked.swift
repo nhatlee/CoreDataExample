@@ -11,7 +11,7 @@ import CoreData
 
 class PhotDatabaseServiceMocked: PhotoDatabaseService {
     let databaseManager = DataBaseManager.preview
-    
+
     func importPhotos(from propertiesList: [PhotoModel]) async throws {
         try await databaseManager.importData(from: propertiesList)
     }

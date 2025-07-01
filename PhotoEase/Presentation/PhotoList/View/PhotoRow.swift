@@ -10,9 +10,9 @@ struct PhotoRow: View {
     let title: String
     let thumbnailUrl: String
     @Binding var isFavorite: Bool
-    
+
     var onPhotoSelected: (() -> Void)?
-    
+
     var body: some View {
         HStack(spacing: 8) {
             content
@@ -22,13 +22,13 @@ struct PhotoRow: View {
         .padding(.vertical, 8)
         .listRowInsets(EdgeInsets())
     }
-    
+
     private var content: some View {
         Group {
             PhotoImageLoaderView(thumbnailUrl)
                 .frame(maxWidth: 60, maxHeight: 60)
                 .clipShape(Circle())
-            
+
             Text(title)
                 .font(.title3)
                 .fontWeight(.regular)

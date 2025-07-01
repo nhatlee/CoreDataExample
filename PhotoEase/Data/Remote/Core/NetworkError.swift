@@ -12,7 +12,7 @@ enum NetworkError: LocalizedError, CaseIterable {
     case serverError
     case invalidURL
     case decodeFailed
-    
+
     var errorDescription: String? {
         switch self {
         case .unauthorized:

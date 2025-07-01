@@ -10,7 +10,7 @@ import SwiftUI
 struct PhotoDetailView: View {
     let photo: PhotoEntity
     @State private var isFavorite: Bool = false
-    
+
     var body: some View {
         VStack(spacing: 60) {
             PhotoImageLoaderView(photo.url)
@@ -27,11 +27,11 @@ struct PhotoDetailView: View {
         .onAppear {
             isFavorite = photo.isFavorite
         }
-        .onChange(of: isFavorite) { oldValue, newValue in
+        .onChange(of: isFavorite) { _, newValue in
             photo.isFavoriteBinding.wrappedValue = newValue
         }
     }
-    
+
     private func toolbarContent() -> some ToolbarContent {
         ToolbarItem(placement: .navigationBarTrailing) {
             FavoriteToggleButtonView(isFavorite: $isFavorite)

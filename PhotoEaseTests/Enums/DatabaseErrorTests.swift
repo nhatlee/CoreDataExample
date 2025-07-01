@@ -12,7 +12,7 @@ struct DatabaseErrorTests {
     @Test("Test database errors", arguments: [
         DatabaseError.missingData,
         DatabaseError.batchInsertError,
-        DatabaseError.persistentHistoryChangeError,
+        DatabaseError.persistentHistoryChangeError
     ])
     func testDatabseErrors(error: DatabaseError) async throws {
         switch error {

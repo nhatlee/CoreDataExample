@@ -12,7 +12,7 @@ struct AlertButton {
     let title: String
     let role: ButtonRole
     var action: (() -> Void)?
-    
+
     init(
         title: String,
         role: ButtonRole = .cancel,
@@ -42,7 +42,7 @@ extension View {
             }
             .accessibilityIdentifier("customAlert")
     }
-    
+
     @ViewBuilder
     private func getButtonView(_ buttons: [AlertButton]?) -> some View {
         if let buttons {

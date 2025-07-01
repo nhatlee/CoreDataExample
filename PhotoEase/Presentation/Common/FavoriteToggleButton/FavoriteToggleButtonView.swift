@@ -10,7 +10,7 @@ import SwiftUI
 struct FavoriteToggleButtonView: View {
     @State private var alert: PhotoAlert?
     @Binding var isFavorite: Bool
-    
+
     var body: some View {
         Button {
             onFavoriteButtonPressed()
@@ -20,7 +20,7 @@ struct FavoriteToggleButtonView: View {
         .symbolEffect(.bounce, value: isFavorite)
         .customAlert(alert: $alert)
     }
-    
+
     func onFavoriteButtonPressed() {
         if isFavorite {
             alert = .confirmRemovedFavorite(confirmedAction: {
@@ -30,13 +30,13 @@ struct FavoriteToggleButtonView: View {
             toggleFavorite()
         }
     }
-    
+
     func toggleFavorite() {
         withAnimation {
             isFavorite.toggle()
         }
     }
-    
+
 }
 
 #Preview {

@@ -11,9 +11,9 @@ import OSLog
 
 struct PhotoImageLoaderView: View {
     private let logger = Logger(subsystem: "com.slasify.PhotoEase", category: "PhotoLoader")
-    
+
     private let url: URL?
-    
+
     init(_ url: String) {
 #if DEBUG
         self.url = URL(string: url)!
@@ -21,7 +21,7 @@ struct PhotoImageLoaderView: View {
         self.url = URL(string: url)?
 #endif
     }
-    
+
     var body: some View {
         if let url {
             imageView(url: url)
@@ -31,9 +31,9 @@ struct PhotoImageLoaderView: View {
                     logger.debug("Load image failed.")
                 }
         }
-        
+
     }
-    
+
     private func imageView(url: URL) -> some View {
         KFImage.url(url)
             .resizable()
@@ -48,7 +48,7 @@ struct PhotoImageLoaderView: View {
             .cancelOnDisappear(true)
             .aspectRatio(contentMode: .fit)
     }
-    
+
     @ViewBuilder
     private var placeholderView: some View {
         Image(systemName: "arrow.2.circlepath.circle")

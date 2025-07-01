@@ -10,13 +10,13 @@ import OSLog
 
 final class DataBaseManager {
     static let shared = DataBaseManager()
-    
+
     let logger = Logger(subsystem: "com.slasify.PhotoEase", category: "CoreData")
     private let inMemory: Bool
     private var notificationToken: NSObjectProtocol?
     /// A peristent history token used for fetching transactions from the store.
     private var lastToken: NSPersistentHistoryToken?
-    
+
     /// A persistent container to set up the Core Data stack.
     lazy var container: NSPersistentContainer = {
         let container = NSPersistentContainer(name: "PhotoEase")
@@ -60,12 +60,12 @@ final class DataBaseManager {
         taskContext.undoManager = nil
         return taskContext
     }
-    
+
     private init(inMemory: Bool = false) {
         self.inMemory = inMemory
 
         // Observe Core Data remote change notifications on the queue where the changes were made.
-        notificationToken = NotificationCenter.default.addObserver(forName: .NSPersistentStoreRemoteChange, object: nil, queue: nil) { note in
+        notificationToken = NotificationCenter.default.addObserver(forName: .NSPersistentStoreRemoteChange, object: nil, queue: nil) { _ in
             self.logger.debug("Received a persistent store remote change notification.")
             Task {
                 await self.fetchPersistentHistory()
@@ -78,8 +78,8 @@ final class DataBaseManager {
             NotificationCenter.default.removeObserver(observer)
         }
     }
-    
-    // MARK - Import data
+
+    // MARK: - Import data
     /// Uses `NSBatchInsertRequest` to import a JSON dictionary into the Core Data store on a private queue.
     func importData(from propertiesList: [DataBaseConvertible]) async throws {
         guard !propertiesList.isEmpty else {
@@ -106,7 +106,7 @@ final class DataBaseManager {
         }
         logger.debug("Successfully inserted data.")
     }
-    
+
     private func newBatchInsertRequest(with propertyList: [DataBaseConvertible]) -> NSBatchInsertRequest {
         var index = 0
         let total = propertyList.count
@@ -120,7 +120,7 @@ final class DataBaseManager {
         })
         return batchInsertRequest
     }
-    
+
     private func fetchPersistentHistory() async {
         do {
             try await fetchPersistentHistoryTransactionsAndChanges()

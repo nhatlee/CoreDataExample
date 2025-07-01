@@ -17,7 +17,7 @@ struct PhotosRequestTest {
         #expect(request.path == "/photos")
         #expect(request.method == .get)
         let expectedHeader = [
-            "Content-Type":"application/json",
+            "Content-Type": "application/json",
             "Accept": "application/json",
             "Accept-Encoding": "gzip, deflate, br",
             "Connection": "keep-alive"
@@ -26,16 +26,16 @@ struct PhotosRequestTest {
         let urlRequest = try request.asURLRequest()
         try #require(urlRequest.url?.absoluteString == "https://jsonplaceholder.typicode.com/photos")
     }
-    
+
     enum MockedAPIRouter: APIRouter {
         case invalidRequet
-        
+
         var host: String { "invalid host" }
-        
+
         var path: String { "" }
         var method: Alamofire.HTTPMethod { .post }
     }
-    
+
     @Test("Test invalid request")
     func testInvalidRequest() async throws {
         #expect(throws: NetworkError.invalidURL) {

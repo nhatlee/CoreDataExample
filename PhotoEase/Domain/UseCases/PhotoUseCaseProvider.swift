@@ -12,11 +12,11 @@ protocol PhotoUseCaseProvider {
 
 final class PhotoUseCaseProviderImplement: PhotoUseCaseProvider {
     private let photoRepository: PhotoRepository
-    
+
     init(photoRepository: PhotoRepository) {
         self.photoRepository = photoRepository
     }
-    
+
     func fetchPhotoList() async throws {
         try await photoRepository.fetchPhotos()
     }
