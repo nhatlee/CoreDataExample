@@ -46,12 +46,6 @@ extension PhotoEntity {
         return photosEntites
     }
     
-    static func fetchRequest(id: Int64) -> NSFetchRequest<PhotoEntity> {
-        let fetchRequest = NSFetchRequest<PhotoEntity>(entityName: "PhotoEntity")
-        fetchRequest.predicate = NSPredicate(format: "id == %lld", id)
-        return fetchRequest
-    }
-    
     static var preview: PhotoEntity {
         makePreviews(count: 1)[0]
     }
