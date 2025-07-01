@@ -41,6 +41,7 @@ extension PhotoEntity {
             photo.title = "accusamus beatae ad facilis cum similique qui sunt \(index)"
             photo.url = "https://dummyimage.com/600/92c952"
             photo.thumbnailUrl = "https://dummyimage.com/150/92c952"
+            photo.isFavorite = index == 0
             photosEntites.append(photo)
         }
         return photosEntites

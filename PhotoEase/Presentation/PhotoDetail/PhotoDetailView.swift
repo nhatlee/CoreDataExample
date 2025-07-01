@@ -14,10 +14,12 @@ struct PhotoDetailView: View {
     var body: some View {
         VStack(spacing: 60) {
             PhotoImageLoaderView(photo.url)
+                .accessibilityIdentifier("photoImage")
             Text("Title: \(photo.title)")
                 .font(.title3)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityIdentifier("photoTitle")
         }
         .padding(.horizontal, 30)
         .navigationTitle("Photo Detail")
@@ -33,6 +35,7 @@ struct PhotoDetailView: View {
     private func toolbarContent() -> some ToolbarContent {
         ToolbarItem(placement: .navigationBarTrailing) {
             FavoriteToggleButtonView(isFavorite: $isFavorite)
+                .accessibilityLabel("favoriteToggleButton")
         }
     }
 }

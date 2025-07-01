@@ -40,6 +40,7 @@ extension View {
                     Text(subtitle)
                 }
             }
+            .accessibilityIdentifier("customAlert")
     }
     
     @ViewBuilder
@@ -49,6 +50,7 @@ extension View {
                 Button(button.title, role: button.role) {
                     button.action?()
                 }
+                .accessibilityIdentifier(button.title)
             }
         }
     }
