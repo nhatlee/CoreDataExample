@@ -28,20 +28,18 @@ extension PhotoAlert: CustomAlertProtocol {
             return "Are you sure to\ndislike this photo?"
         }
     }
-    var buttons: AnyView {
-        AnyView(getButtons)
-    }
     
-    @ViewBuilder private var getButtons: some View {
+    var buttons: [AlertButton] {
         switch self {
         case .fetchPhotoFailed:
-            Button("Close") {}
+            return [AlertButton(title: "Close")]
         case .confirmRemovedFavorite(let onconfirmPressed):
-            Button("Cancel", role: .cancel) {}
-            Button("Sure", role: .destructive) {
-                onconfirmPressed()
-            }
-            
+            return [
+                AlertButton(title: "Cancel"),
+                AlertButton(title: "Sure", role: .destructive, action: {
+                    onconfirmPressed()
+                })
+            ]
         }
     }
 }
